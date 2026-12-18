@@ -12,6 +12,10 @@ Consider property-based or differential testing, mutation testing, fuzzing, conc
 
 For a regression, demonstrate that the check catches the original defect when feasible. For user-facing changes, exercise the actual interaction when available.
 
+For behavior-preserving rewrites and migrations, compare both implementations on representative and generated inputs where practical. Account for known defects and intentional differences before treating existing behavior as correct.
+
+When several causes fit the evidence, improve instrumentation or run an experiment that distinguishes them before choosing a fix.
+
 ## Report what the evidence supports
 
 - **R5** Never hide failures through weaker assertions, skips, blind snapshot updates or mocks that bypass the behavior under test. Explain any changed expectation independently of the new output.

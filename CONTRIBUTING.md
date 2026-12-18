@@ -12,6 +12,8 @@ Keep the entry point short. Include a reason when it changes how to apply an ins
 
 Use a skill for a recurring workflow with clear inputs, stopping rules and evidence. Keep occasional tasks as prompts.
 
+Assess skills by defects caught or missed, false positives, execution cost and reviewer effort. Revisit instructions and skills after model or harness changes.
+
 ## Versioning
 
 Choose the highest applicable impact on an adopting repository.

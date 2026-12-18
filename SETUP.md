@@ -10,7 +10,7 @@ Inspect existing agent instructions, contributor guidance, decision records, man
 
 ## Adapt
 
-- **Existing project.** Extract commands, prerequisites, important directories, costly failure modes and surprising constraints. Compare defaults with actual practice. Surface only consequential conflicts.
+- **Existing project.** Capture what a capable newcomer would miss, such as unusual commands, hidden prerequisites, cross-service dependencies and costly failure modes. Omit facts readily apparent from the repository. Compare defaults with actual practice. Surface only consequential conflicts.
 - **New project.** Use the stated product goals and stack. Ask about missing choices only when they affect setup. Mark proposed tooling as proposed. Omit nonexistent commands and directories.
 
 Inspect execution paths before verifying commands. Tests, lint and type checks can execute project code. Follow [host safeguards](template/docs/agents/security.md). Do not install dependencies or run untrusted code on the host. Mark unconfirmed commands unverified.
