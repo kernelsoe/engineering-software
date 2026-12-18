@@ -1,6 +1,6 @@
 # Task briefs
 
-<!-- engineering-software v0.1.0 | template/docs/agents/task-briefs.md -->
+<!-- engineering-software v0.1.0 | task-briefs.md -->
 
 **For humans.** How to hand a task to a coding agent so you get back a change you can merge.
 The agent can only use what you give it plus what it finds in the repo. Most bad results start with a vague brief.
@@ -18,7 +18,7 @@ Relevant files, issues, logs, screenshots, prior attempts. Why this matters now.
 Must use / must not touch / performance, compatibility, or deadline limits.
 
 ## Done when
-- Observable acceptance criteria
+- Describe each outcome in observable terms. File hints belong in Context unless the location itself is a requirement.
 - How to verify (commands, a page to load, an expected output)
 
 ## Out of scope

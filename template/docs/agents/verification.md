@@ -2,49 +2,21 @@
 
 <!-- engineering-software v0.1.0 | template/docs/agents/verification.md -->
 
-"Done" is a claim about evidence. This guide says what evidence is enough.
-Rules are labelled **[Required]** (see AGENTS.md) or **[Default]** (adapt under Local decisions).
+## Choose evidence
 
-## Definition of done
+Distinguish the project’s standing quality requirements from the task’s acceptance criteria. Meeting one does not establish the other.
 
-- **[Default]** The project's relevant checks ran and passed: format, lint, typecheck, and tests for the affected area. AGENTS.md lists the commands.
-- **[Default]** New behavior has a test. A bug fix has a regression test that fails without the fix.
-- **[Default]** When behavior is user-facing (UI, CLI, API), exercise it for real once: run the command, hit the endpoint, or load the page.
-- **[Default]** Scale the effort to the risk. A copy change needs less than a change to billing or auth.
+Identify the behavior that must hold, plausible failure modes and the cost of being wrong. Ask what the existing suite could miss.
 
-## Honest results
+Consider property-based or differential testing, mutation testing, fuzzing, concurrency testing, model checking or formal verification when they would close a meaningful gap. Choose according to the system and the risk. Explain the limits of any model or assumptions that affect the conclusion.
 
-- **[Required]** Never weaken, skip, or delete a test or check to make it pass (R5). This includes:
-  - loosening assertions, or changing expected values to match wrong output;
-  - adding skip, ignore, or `xfail` markers;
-  - mocking out the very code under test;
-  - catching and swallowing errors so a test stops failing;
-  - updating snapshots without reading the diff;
-  - special-casing test inputs in production code.
-- **[Required]** Never say checks passed if they did not run. If you could not run something, say so and say why.
-- **[Default]** If a test is actually wrong (it encodes outdated behavior), change it as a visible, explained part of the change, never as a quiet fix.
+For a regression, demonstrate that the check catches the original defect when feasible. For user-facing changes, exercise the actual interaction when available.
 
-## Tests as specification
+## Report what the evidence supports
 
-- **[Default]** When requirements are clear, write or update the test first, watch it fail, then make it pass. Test-first is recommended, not mandatory. Adapt under Local decisions.
-- **[Default]** Test behavior, not implementation details. A test should fail when the feature breaks and survive a refactor.
-- **[Default]** Ask of every new test: "Would this fail if the code were wrong?" If not, it is not a test.
-
-## When checks cannot run
-
-- **[Default]** If a check needs a service, a credential, or hardware you do not have, say so. Give the exact command a human should run, and what result to expect.
-- **[Default]** Before calling a failure "pre-existing" or "unrelated", confirm it also fails on the base branch.
-- **[Default]** For a flaky test, report it. Do not rerun it until it happens to pass and then call it green.
-
-## Reporting
-
-Report verification like this:
-
-```
-Verified:
-- `npm test -- src/billing` → 42 passed
-- `npm run lint` → clean
-- `npm run typecheck` → 1 error in src/legacy/x.ts (also fails on main; not touched)
-Not verified:
-- Stripe webhook path (needs live test keys); run `npm run test:stripe` with keys set
-```
+- **R5** Never hide failures through weaker assertions, skips, blind snapshot updates or mocks that bypass the behavior under test. Explain any changed expectation independently of the new output.
+- Call out any lowered threshold, removed assertion, new suppression or expanded exception. Explain the reason and what protection remains. Disclosure alone cannot justify weakening a check to pass.
+- Separate direct observations from inferences. Treat inconclusive results as unresolved.
+- Verify the final edited state. Identify checks that ran only before later edits.
+- Call a failure pre-existing only with comparable baseline evidence. Otherwise report its origin as unknown. Disclose intermittent failures even after a passing retry.
+- If execution requires unavailable hardware, credentials or isolation, describe the gap and the most useful remaining check.

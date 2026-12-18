@@ -7,55 +7,19 @@ description: Run a bounded verify-review-fix loop on your own changes before han
 
 <!-- engineering-software v0.1.0 | skills/self-review-loop/SKILL.md -->
 
-This skill reviews your own diff the way a careful stranger would, fixes what matters, and stops. It does not replace the review tools built into your agent; it calls them in a loop with clear stopping rules.
-
-## Inputs
-
-- **Goal:** the task or brief the change was meant to satisfy.
-- **Diff:** your changes against the base branch.
-- **Round limit:** 3 unless the repo's AGENTS.md Local decisions set another number.
+Review the requested change against its goal and applicable repository guidance. Include pending and newly created files. Respect the requested scope and execution permissions.
 
 ## Each round
 
-1. **Verify.** Run the checks for the affected area, as listed in AGENTS.md and described in `docs/agents/verification.md`. Each failing check is a **blocker** finding.
+1. Review the current diff using an available reviewer, an authorized independent review or your own fresh reading. First check the result against the requested behavior. Separately assess implementation risks, test sensitivity, scope and security boundaries.
+2. Support each material finding with a reproduction, a failing check or a specific code location and execution path. Explain the expected behavior, actual behavior and consequence. Prioritize defects, missing evidence and safeguard violations. Dismiss unsupported findings with a reason. Leave unrelated problems and matters of taste alone.
+3. Fix confirmed material issues within scope. Escalate decisions that would materially change the task.
+4. Verify the resulting state using the repository’s verification guide. Compare failures with baseline evidence where safe. Report known unrelated failures separately. Treat unexplained failures as unresolved.
 
-2. **Review with fresh eyes.** Use the first of these that is available:
-   - the agent's built-in reviewer (for example `/code-review` in Claude Code, or `/review` in Codex);
-   - a subagent or new session given **only the goal and the diff**, not your reasoning, so it is not anchored on your intent;
-   - otherwise, re-read the full diff yourself against the "Reviewing agent-written code" checklist in `docs/agents/git-and-review.md`.
+## Stop
 
-3. **Triage.** Give each finding a severity:
-   - **Blocker:** wrong behavior, failing check, security issue, broken Required rule.
-   - **Major:** a likely bug, a missing test for new behavior, a clear scope violation.
-   - **Minor:** clarity or maintainability with a real cost.
-   - **Nit:** taste.
+Zero findings is a valid outcome. Finish successfully when the relevant checks support the result, no material issues remain and the review required no further edits. Speculation and style preferences alone never trigger another round. Otherwise repeat up to three rounds unless a local limit applies. Stop earlier for oscillating fixes, unavailable prerequisites or a required human decision.
 
-   Confirm each finding before acting on it: reproduce it, or trace it in the code. Dismiss false positives and write down why.
+Always verify after the last edit, including in the final round. If blocked, report the gap. At the round limit, explain what prevented convergence. Identify any final changes that did not receive another review. Never weaken checks to finish.
 
-4. **Fix.** Fix every blocker and major. Fix a minor only when it is cheap and inside the task's scope. Skip nits.
-
-## Stop when
-
-- a round ends with no blocker or major findings left; or
-- the round limit is reached; or
-- a finding needs a human decision (ambiguous requirement, design trade-off, scope change): stop and ask; or
-- fixes start to oscillate, with a round reintroducing something an earlier round removed: stop and report.
-
-## Do not
-
-- widen the scope to satisfy a reviewer;
-- rewrite working code to match a reviewer's taste;
-- weaken, skip, or delete tests or checks to clear a finding (R5);
-- keep looping past the limit "just to be sure".
-
-## Report
-
-End with:
-
-```
-Self-review: <N> round(s), stopped because <reason>.
-Fixed: <finding> (<severity>), ...
-Dismissed: <finding>: <why it is not a problem>, ...
-Open for human: <finding or question>, ...
-Verified: <commands and results from the final round>
-```
+Report rounds, stopping reason, material fixes, dismissed or unresolved findings and final verification evidence. Follow the project’s merge policy.

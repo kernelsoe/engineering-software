@@ -1,75 +1,25 @@
 # engineering-software
 
-Compact, opinionated-but-adaptable engineering standards for working with coding agents in the age of frontier LLMs.
+An evolving collection of software engineering practices and personal preferences for working with coding agents. Each project keeps its own constraints, commands and decisions.
 
-Drop them into a new or existing repository, let your agent fit them to the codebase, and get one shared set of rules that both the agent and the humans follow. Built for **Claude Code** and **Codex**; plain markdown, so any agent that reads `AGENTS.md` can use it.
+The collection captures [gaps and safeguards](docs/decisions/001-keep-only-gaps-and-safeguards.md) that capable agents cannot reliably infer or that protect against costly failures. Let the library grow with experience while keeping each installation as small as its project allows.
 
-> Part of a planned family: `engineering-software` now, `engineering-hardware` later.
+## Start locally
 
-## What's inside
+Use a reviewed local copy of this repository. The first release is still in draft. For reproducible setup, use a clean checkout at a reviewed commit and retain that revision for updates.
 
-```
-template/                 Copied into your repo
-  AGENTS.md               Entry point: repo facts, Required rules, links (<150 lines)
-  CLAUDE.md               Imports AGENTS.md for Claude Code
-  docs/agents/
-    workflow.md           Explore → plan → implement → verify; scope; when to ask
-    verification.md       What "done" means; honest results
-    code-standards.md     Language-neutral code standards for humans and agents
-    security.md           Secrets, untrusted input, supply chain, irreversible actions
-    git-and-review.md     Commits, PRs, reviewing agent-written code
-    decisions.md          Local decisions vs ADRs, with a template
-    task-briefs.md        For humans: how to write a task for an agent
-skills/
-  self-review-loop/       Bounded verify-review-fix loop before human review
-SETUP.md                  Run once: agent installs and fits the guides to your repo
-UPDATE.md                 Run occasionally: agent merges a newer version, keeping your changes
-```
+From the target project, give your agent this prompt, adjusting the path as needed.
 
-## Quick start
+> Read ../engineering-software/SETUP.md and use it to adapt the guides to this project. Leave the changes for review.
 
-1. Clone this repo **at a pinned tag**, next to your project:
+[Setup](SETUP.md) adapts [AGENTS.md](template/AGENTS.md), the Claude import and six short guides for new or existing projects. The [task brief examples](task-briefs.md) stay here. The [self-review skill](skills/self-review-loop/SKILL.md) is optional.
 
-   ```sh
-   git clone --depth 1 --branch v0.1.0 https://github.com/kernelsoe/engineering-software ../engineering-software
-   ```
+## How the collection evolves
 
-2. In your project, ask your agent:
+- After a useful correction, use [LEARN.md](LEARN.md) to decide what deserves to survive the session.
+- To bring changes into an existing project, use [UPDATE.md](UPDATE.md) with the original and proposed source revisions.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for the editorial standard and [CHANGELOG.md](CHANGELOG.md) for release history.
 
-   > Read `../engineering-software/SETUP.md` and follow it to set up this repository.
+R1–R6 are required safeguards. Other guidance is adaptable. Record deliberate preferences and review policies locally. Let the task determine how independently the agent works.
 
-3. Review what it proposes, decide on the defaults, and commit.
-
-Pinning a tag means the instructions your agent follows cannot change under you, the same reason you pin dependencies.
-
-## How the rules work
-
-Every rule carries one of two labels.
-
-- **[Required]**: a short safety floor (secrets, untrusted input, dependency vetting, irreversible actions, honest verification, security controls, human review). The agent never relaxes these on its own; only a human can record an exception, with a reason.
-- **[Default]**: recommended practice. During setup, the agent compares each default with how your repo actually works, and you choose to adopt, adapt, or skip it. Choices are recorded under **Local decisions** in `AGENTS.md`.
-
-Precedence: **Required rules → Local decisions → existing code conventions → guide defaults.**
-
-## Principles
-
-1. **Short entry point.** Agents load `AGENTS.md` on every session, so it stays small and links out to detail.
-2. **Only rules that change behavior.** No generic advice the model already follows. Each rule is an instruction plus a reason.
-3. **The codebase wins on style.** In brownfield repos the agent follows the existing conventions instead of reshaping them.
-4. **Skills only for recurring workflows.** One-off jobs (setup, update) are prompt files. Skills never duplicate what agents already have built in (`/init`, `/code-review`, `/review`); they put those tools into a workflow.
-5. **Versioned.** Every file carries a version marker, so updates can be merged without losing local changes.
-
-## Roadmap
-
-- **0.1:** the guides, `SETUP.md`, `UPDATE.md`, and the `self-review-loop` skill.
-- **0.2:** more recurring-workflow skills, such as `vet-dependency`.
-- **0.3:** distribution as a Claude Code plugin marketplace and Codex skill install instructions.
-- **Later:** example hooks (secret scan, dependency checks) and a CI lint for `AGENTS.md` size and broken links.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## License
-
-[MIT](LICENSE)
+[MIT license](LICENSE)
