@@ -6,11 +6,13 @@
 
 Distinguish the project’s standing quality requirements from the task’s acceptance criteria. Meeting one does not establish the other.
 
-Identify the behavior that must hold, plausible failure modes and the cost of being wrong. Ask what the existing suite could miss.
+Derive expected behavior from the original request, accepted decisions or an independent reference. Flag assumptions introduced by the implementation. Identify plausible failures and their cost. Ask what the existing suite could miss.
 
 Consider property-based or differential testing, mutation testing, fuzzing, concurrency testing, model checking or formal verification when they would close a meaningful gap. Choose according to the system and the risk. Explain the limits of any model or assumptions that affect the conclusion.
 
-For a regression, demonstrate that the check catches the original defect when feasible. For user-facing changes, exercise the actual interaction when available.
+Where practical, show that the check detects the original defect, a counterexample or a deliberately broken variant. A model or mock establishes behavior within its assumptions. Check separately whether the implementation satisfies them.
+
+For user-facing changes, exercise the actual interaction when available.
 
 For behavior-preserving rewrites and migrations, compare both implementations on representative and generated inputs where practical. Account for known defects and intentional differences before treating existing behavior as correct.
 
