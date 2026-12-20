@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // Builds a record's "The changes" section from the real diff and the agent's chapters, between the
 // <!-- changes:start --> and <!-- changes:end --> markers. The agent writes only .changes/<id>/chapters.json:
+// "base" is the branch the change will merge into, or the commit it started from when working on that branch.
 //   { "base": "<ref>", "chapters": [ { "title": "…", "open": true, "note": "<html>",
 //       "files": ["path", …], "excerpts": [ { "file": "path", "at": "text on the first line", "lines": 3 } ] } ] }
 // An excerpt starts at the one line containing "at" and shows "lines" lines (default 1), with removed lines
 // in place and the words that changed within a line marked. Text, not line numbers, so an excerpt follows edits and fails when its line is gone.
 // The script pulls the lines, escapes them and counts the files. It fails when a changed file is in no chapter,
 // a chapter names a file that didn't change, or an excerpt's text is missing, ambiguous or unchanged.
+// It warns when an evidence item or a caption runs past 50 words, or an evidence item is only a gap.
 // With --check it writes nothing and also fails when the diff has moved since the build.
 // Usage: node <this skill's folder>/changes.mjs [--check] .changes/<id>.html
 
@@ -21,36 +23,41 @@ const page = args.find((a) => !a.startsWith('--'));
 if (!page) { console.error('Usage: changes.mjs [--check] .changes/<id>.html'); process.exit(1); }
 const dir = page.replace(/\.html$/, '');
 const spec = JSON.parse(fs.readFileSync(path.join(dir, 'chapters.json'), 'utf8'));
+// quotePath off: git prints a non-ASCII path as-is, not C-quoted, so it names a real file.
 const git = (...a) => {
-  try { return execFileSync('git', a, { encoding: 'utf8', maxBuffer: 1 << 28 }); }
+  try { return execFileSync('git', ['-c', 'core.quotePath=false', ...a], { encoding: 'utf8', maxBuffer: 1 << 28 }); }
   catch (e) { if (e.status === 1 && a.includes('--no-index')) return e.stdout; throw e; } // --no-index exits 1 when files differ.
 };
 const lines = (f) => fs.readFileSync(f, 'utf8').replace(/\n$/, '').split('\n');
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const MAX_LINES = 12, MAX_EXCERPTS = 3;
 
-// The diff: base against the working tree, so uncommitted edits count. Untracked files count as added.
+// The diff: from where this branch left the base to the working tree, so uncommitted edits count and later
+// commits on the base don't. Untracked files count as added. A rename counts as a removed and an added file.
 const base = spec.base;
 const head = git('rev-parse', '--short', 'HEAD').trim();
+const start = git('merge-base', base, 'HEAD').trim();
 const untracked = git('ls-files', '--others', '--exclude-standard').split('\n').filter((f) => f && !f.startsWith('.changes/'));
 const stats = new Map();
-for (const line of git('diff', '--numstat', base).split('\n').filter(Boolean)) {
+for (const line of git('diff', '--no-renames', '--numstat', start).split('\n').filter(Boolean)) {
   const [a, d, file] = line.split('\t');
   stats.set(file, { add: a === '-' ? 0 : +a, del: d === '-' ? 0 : +d, binary: a === '-' });
 }
 for (const f of untracked) stats.set(f, { add: lines(f).length, del: 0, binary: false, untracked: true });
 const dirty = git('status', '--porcelain', '--', ...stats.keys()).trim() !== '';
 const at = head + (dirty ? '+dirty' : '');
-const patch = git('diff', base) + untracked.map((f) => git('diff', '--no-index', '--', '/dev/null', f)).join('');
+const patch = git('diff', '--no-renames', start) + untracked.map((f) => git('diff', '--no-index', '--', '/dev/null', f)).join('');
 const hash = crypto.createHash('sha256').update(patch).digest('hex').slice(0, 12);
 
 // One file's lines in new-file order; a removed line sits before the line that replaced it.
 function rows(file) {
   const s = stats.get(file);
   if (s.untracked) return lines(file).map((text, i) => ({ n: i + 1, kind: '+', text }));
-  const out = []; let n = 0;
-  for (const l of git('diff', '-U1000000', base, '--', file).split('\n')) {
-    if (l === '' || /^(diff |index |new file|deleted file|--- |\+\+\+ |@@|\\ No newline)/.test(l)) continue;
+  const out = []; let n = 0, body = false;
+  for (const l of git('diff', '--no-renames', '-U1000000', start, '--', file).split('\n')) {
+    // The header runs to the first @@; after it, a line starting "---" is a removed line, not a header.
+    if (!body) { body = l.startsWith('@@'); continue; }
+    if (l === '' || l.startsWith('\\ No newline')) continue;
     if (l[0] === '-') out.push({ n: n + 1, kind: '-', text: l.slice(1) });
     else out.push({ n: ++n, kind: l[0] === '+' ? '+' : ' ', text: l.slice(1) });
   }
@@ -157,6 +164,20 @@ ${html}</div>
 
 const text = fs.readFileSync(page, 'utf8');
 const re = /<!-- changes:start -->[\s\S]*?<!-- changes:end -->/;
+
+// Length: an evidence item and a caption each fit in two sentences, and a gap is a check's state, not evidence.
+const MAX_WORDS = 50;
+const count = (h) => h.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+for (const [, id, item] of text.matchAll(/<details class="ev" id="(E\d+)">([\s\S]*?)<\/details>/g)) {
+  const [head, body = ''] = item.split('</summary>');
+  if (/data-ev="unknown"/.test(head)) warnings.push(`${id} is unknown: a gap is a check's state or a to-do item, not evidence`);
+  const n = count(body.replace(/<p class="meta">[\s\S]*?<\/p>/g, ''));
+  if (n > MAX_WORDS) warnings.push(`${id} runs ${n} words: give the result and its control in two sentences, and link the raw output`);
+}
+[...text.matchAll(/<figcaption>([\s\S]*?)<\/figcaption>/g)].forEach(([, cap], i) => {
+  const n = count(cap);
+  if (n > MAX_WORDS) warnings.push(`caption ${i + 1} runs ${n} words: say how to read the figure in two sentences`);
+});
 if (!re.test(text)) errors.push(`${page} has no <!-- changes:start --> … <!-- changes:end --> markers`);
 if (check) {
   const built = text.match(/data-diff="([0-9a-f]+)"/)?.[1];
@@ -165,7 +186,7 @@ if (check) {
 for (const w of warnings) console.error('warning: ' + w);
 if (errors.length) { for (const e of errors) console.error('error: ' + e); process.exit(1); }
 if (!check) {
-  fs.writeFileSync(page, text.replace(re, section));
+  fs.writeFileSync(page, text.replace(re, () => section)); // a function, so $& in the section stays literal
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'diff.patch'), patch);
 }

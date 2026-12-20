@@ -41,7 +41,7 @@ Add each must-fix finding to the record as a finding, and give it exactly one ou
 
 Minor findings and pre-existing problems go in the record as one list and start no new round.
 
-A decision that trades away auth, secrets, data isolation, a safety claim or a destructive operation stays open until the code owner for that path agrees (`CODEOWNERS`, or ask). So does one that weakens or removes a check, or edits a CI workflow or an agent rule file (`AGENTS.md`, `CLAUDE.md`, hooks, permissions): those judge every later change.
+A decision that trades away auth, secrets, data isolation, a safety claim or a destructive operation stays open until the code owner for that path agrees (`CODEOWNERS` at the base, or ask). So does one that weakens or removes a check, or edits a CI workflow, an agent rule file (`AGENTS.md`, `CLAUDE.md`, hooks, permissions) or `CODEOWNERS`: those judge every later change.
 
 A lesson about the codebase rather than this change belongs in the repo once it has come up in two changes and can be seen in a diff: propose a comment at the site or a line in the nearest `AGENTS.md`, for the person to approve. The first time, it stays in this record.
 

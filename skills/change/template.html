@@ -397,7 +397,8 @@ ul.files .f > .lbl {color:var(--kine-color-text-tertiary); white-space:nowrap}
 <details class="sec">
 <summary>Evidence<span class="count">1</span></summary>
 <div class="body">
-<!-- The result only: the command lives in the check. -->
+<!-- The result and its control, in at most two sentences: the command lives in the check, the raw output in
+     .changes/<id>/. A gap is a check's state or a to-do item, never evidence. changes.mjs warns past 50 words. -->
 <details class="ev" id="E1"><summary><span class="id lbl">E1</span><span>‹What was checked, in a few words›</span><span data-ev="verified">Verified</span></summary><div class="body">
   <p>‹The result in a line or two›. Control: ‹what was broken on purpose, and that the check then failed›.</p>
   <p class="meta">at <code class="sha">‹commit›</code> · ‹YYYY-MM-DD HH:MM› UTC</p></div></details>
