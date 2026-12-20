@@ -4,7 +4,7 @@ Keep it short. Add a rule only when it would have prevented a real mistake. Pref
 
 ## Project
 
-A public collection of practices for building software with coding agents. Readers adopt them in their own repos, so every line must work outside the project it came from.
+A public collection of practices for building software with coding agents.
 
 ## Docs
 
