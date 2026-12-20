@@ -14,8 +14,9 @@ Each file has one job. Write at that file's level, and replace text rather than 
 | --- | --- |
 | `AGENTS.md` | Rules every agent needs in every session here |
 | [README.md](README.md) | What this is and how to install it |
-| [docs/engineering.md](docs/engineering.md) | The practice |
-| [skills/change/](skills/change/SKILL.md) | The `/change` command |
+| [skills/adopt/engineering.md](skills/adopt/engineering.md) | The practice |
+| `skills/<name>/SKILL.md` | One command each; a skill's files stay in its folder, which is all the installer copies |
+| [CHANGELOG.md](CHANGELOG.md) | What each release adds, changes or removes |
 
 Before adding a line, check that it will still be true once the case that prompted it is fixed, and that every reader of the file needs it.
 

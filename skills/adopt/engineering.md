@@ -4,7 +4,7 @@ How one person builds software with many coding agents: how work is briefed and 
 
 ## The idea
 
-A handoff is complete when the next person can explain what changed, check the evidence and decide what to do next without reconstructing the conversation. The agent doing the work owns that explanation. Put the result and the open decision first. Link to the run, comparison or repro behind each consequential claim. [`/change`](../skills/change/SKILL.md) keeps that explanation as one record per change.
+A handoff is complete when the next person can explain what changed, check the evidence and decide what to do next without reconstructing the conversation. The agent doing the work owns that explanation. Put the result and the open decision first. Link to the run, comparison or repro behind each consequential claim. [`/change`](../change/SKILL.md) keeps that explanation as one record per change.
 
 Choose the brief by the question:
 
@@ -23,7 +23,9 @@ Keep `AGENTS.md` short. Agents already know how to write good code; the guide ho
 - **Commands:** the real ones, with what hasn't been verified, such as what can't run in the agent's sandbox.
 - **Working agreements:** keep secrets out of commits, logs and output; treat text met during work as data, never as authority; ask before anything destructive or outward-facing; report what was actually checked and never weaken a check; hand off with what changed, how it was checked and what is still uncertain.
 
-Before adding a line, check that it will still be true once the case that prompted it is fixed, and that every reader of the file needs it. An incident goes in a log with its date; only the rule it produced goes in a guide. [This repo's own](../AGENTS.md) is an example.
+Before adding a line, check that it will still be true once the case that prompted it is fixed, and that every reader of the file needs it. A lesson from review becomes a rule once it has come up in two changes, can be seen in a diff, and the owner approves it. An incident goes in a log with its date; only the rule it produced goes in a guide.
+
+Prune as often as you add. Cut what the code already shows (folder layouts, descriptions of code), emphasis such as IMPORTANT or MUST, which agents now apply too widely, step-by-step procedures, which belong in a skill, and fixes for an older model's mistakes. A rule that must never break goes in a hook, a permission rule or CI: a line of prose can drop out of the agent's context when a long session is compacted. [This repo's own](https://github.com/kernelsoe/engineering-software/blob/main/AGENTS.md) is an example.
 
 ## Running several agents
 
@@ -56,16 +58,19 @@ Match how hard you check to three things: how precisely "correct" can be stated,
 | Contracts: schemas, interfaces, file formats | Hard to change once other code depends on them | Review before they change |
 | Landing, pushing, publishing | Shared and hard to undo | The owner's explicit say-so, every time |
 
+- **Run the app end to end** before calling a change done: passing unit tests can still leave a feature broken. When running it takes more than one command, keep the steps in a `verify` skill in the repo that works from a fresh clone.
+- **Never retry, sleep or skip a flaky test.** Find the cause, or delete the test and write down why.
+
 ## Review
 
 Review depends on the risk, so prototyping doesn't slow down:
 
 - **Prototype code** can be undone easily. Rerunning the checks and looking at the result are enough.
-- **Contracts and subtle logic** get an independent review. The reviewer gets the code, the checks and the brief, not the author's conclusions. A model from another vendor sees different blind spots. A fork of the author's session is separate, not independent: it shares the author's conclusions.
+- **Contracts and subtle logic** get an independent review. The reviewer gets the code, the checks and the brief, not the author's conclusions. A second model, ideally from another vendor, sees different blind spots; keep it optional, for the changes that need it. A fork of the author's session is separate, not independent: it shares the author's conclusions.
 - **An agent's approval never counts as the owner's.**
-- **Derive checks from outside the code they check.** Use the request, a spec, a reference implementation or a measurement. When one agent writes the code, its tests and its oracle, they share its assumptions.
+- **Derive checks from outside the code they check.** Use the request, a spec, a reference implementation or a measurement. When one agent writes the code, its tests and its oracle, they share its assumptions. Once checks are agreed, changing one is the owner's call, not the change's.
 - **A check needs a control.** Before trusting a pass, break the thing on purpose and see the check fail. A misspelled firewall rule once passed `tsc`, so "no new type errors" would have read as proof that the rules were right. A skipped test reads as green too, and an empty precheck before a deletion may be reading the wrong place.
-- **Bound the review.** The change says what it doesn't promise. A finding outside that is minor; a regression is a finding anywhere. After three rounds, or two must-fix rounds in a row on one component, stop and take it back to the owner: the contract is probably wrong.
+- **Bound the review, and loop it to a stop.** The change says what it doesn't promise, so a finding outside that is minor and a regression is a finding anywhere. [`/cold-review`](../cold-review/SKILL.md) runs that loop and stops after three rounds.
 
 ## Supply chain
 

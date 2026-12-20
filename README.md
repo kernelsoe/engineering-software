@@ -4,23 +4,27 @@ Building softwares with coding agents.
 
 > A handoff is complete when the next person can explain what changed, check the evidence and decide what to do next without reconstructing the conversation.
 
-| Path | What it is |
-| --- | --- |
-| [`docs/engineering.md`](docs/engineering.md) | The practice: briefs, verification, review, measurement and fixing mistakes |
-| [`skills/change/`](skills/change/SKILL.md) | `/change`: one short, evidence-labelled record per change, kept as a standalone HTML page built from the branch, the pull request and fresh runs |
-| [`AGENTS.md`](AGENTS.md) | This repo's own agent guide, and the shape to copy |
+Three skills that work as one loop:
 
-## Install `/change`
+| Skill | When | What it does |
+| --- | --- | --- |
+| [`/adopt`](skills/adopt/SKILL.md) | Once per repo, and after each upgrade | Compares your standards with [the guide](skills/adopt/engineering.md) and decides with you, one practice at a time, what to take. A run that adds nothing is fine. |
+| [`/change`](skills/change/SKILL.md) | Every change | Keeps one evidence-labelled record, from intent to landing, as a standalone HTML page that accounts for every changed file |
+| [`/cold-review`](skills/cold-review/SKILL.md) | Before calling a change ready | Loops a reviewer with none of your reasoning against the change's contract until every finding is settled, for at most three rounds |
 
-A skill is instructions your agent follows with your permissions, so read [`SKILL.md`](skills/change/SKILL.md) first. Then install it, pinning both the installer and the release (Node 22.20 or later):
+They share one record: `/adopt` writes its decisions there, and `/cold-review` writes its findings there.
+
+## Install
+
+A skill is instructions your agent follows with your permissions, so read each `SKILL.md` first. Then install, pinning both the installer and the release (Node 22.20 or later):
 
 ```bash
-npx skills@1.11.0 add kernelsoe/engineering-software@v0.1.0 --skill change
+npx skills@1.11.0 add kernelsoe/engineering-software@v0.1.0
 ```
 
-Commit the `skills-lock.json` this writes. After a clone, `npx skills@1.11.0 install` restores exactly that commit, and `npx skills@1.11.0 check` exits non-zero in CI when the installed copy drifts.
+Add `--skill change` (or `adopt`, `cold-review`) to install one. Commit the `skills-lock.json` this writes. After a clone, `npx skills@1.11.0 install` restores exactly that commit, and `npx skills@1.11.0 check` exits non-zero in CI when the installed copy drifts.
 
-Then start a change with `/change <what you intend>`, or pick up where you left off with `/change`.
+Then run `/adopt` in your repo, and `/change <what you intend>` to start a change.
 
 `/change share` publishes a record as a [pull request artifact](https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/), in public preview since 2026-12-15. It needs the `gh pr-artifact` extension, and each viewer turns the Artifacts tab on under Feature preview.
 

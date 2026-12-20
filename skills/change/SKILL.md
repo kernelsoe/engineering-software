@@ -1,6 +1,6 @@
 ---
 name: change
-description: Keep one short, evidence-labelled record for a code change, from intent to landing. Use when starting a change ("/change add retry to the uploader"), picking work back up ("/change" with nothing after it, or "where was I?"), recording checks, reviewing someone else's pull request, sharing a record on a pull request, or deciding whether a change is ready to land.
+description: Keep one short, evidence-labelled record for a code change, from intent to landing. Use when starting a change ("/change add retry to the uploader"), picking work back up ("/change" with nothing after it, or "where was I?"), recording checks, sharing a record on a pull request, or deciding whether a change is ready to land.
 ---
 
 # /change
@@ -29,12 +29,12 @@ Start each record as a copy of `template.html` from this skill's folder and keep
 1. If an open record in `.changes/` already covers this intent, continue it instead. If the person asks for a new one, mark the old record Abandoned with a link to the new one.
 2. Make the id `YYYY-MM-DD-short-slug` from today's date and the intent.
 3. Read the pull request if there is one (above).
-4. Before any code, write down the checks that will decide success. Each check is something that can be run or looked at: a command, a test, a render, a measurement, a person trying it. The check's note holds the command and what counts as a pass. Propose them from the intent and the repo's own commands, then ask the person to confirm or change them in one message. A change with no decisive check says so in its overview.
+4. Before any code, write down the checks that will decide success. Each check is something that can be run or looked at: a command, a test, a render, a measurement, a person trying it. The check's note holds the command and what counts as a pass. Propose them from the intent and the repo's own commands, with the change's bound: what it doesn't promise, on the line under the checks. Ask the person to confirm or change both in one message. From then on a check changes only with the person's say-so, recorded as a decision: the change doesn't get to edit what judges it. A change with no decisive check says so in its overview.
 5. Write the record at stage Drafting (the `aria-current` item in its stage list). Say the record's path.
 
 **A change that has already merged.** Propose the checks anyway, set the stage to Landed, and run them at the merge commit and at the main branch's tip. If the gate was never met, say so plainly.
 
-**Someone else's change** (reviewing a teammate's pull request). Run `/change` on their branch: the record holds the pull request's context, your checks and your evidence. The author's own reported runs go in as claimed, never verified, and the author's decisions as decided by the author.
+**Someone else's change.** A record on their branch holds the pull request's context, your checks and your evidence. The author's own reported runs go in as claimed, never verified, and the author's decisions as decided by the author. `/cold-review` reviews it.
 
 **`/change` with nothing after it: pick up.** This is the next-day view.
 
@@ -51,11 +51,9 @@ Start each record as a copy of `template.html` from this skill's folder and keep
 - **A "before" with nothing to run**, because the thing didn't exist at the base commit: read it from the code and label it claimed. That's normal; the figure shows it dashed.
 - **A "before" that can't be re-run**, because production has changed: use the earlier recording. It keeps its original time and is labelled seen, or verified at that time; never relabel it as current.
 
-**`/change review`: get an independent review.** If there is a pull request, tell the person to have a reviewer from another vendor or another session run `/change` on it: the reviewer builds an independent record from the same sources. Otherwise write a brief to `.changes/<id>.review.md` with the record, how to see the diff, and the question "what is wrong or unproven here?", and none of the conversation. When findings come back, add each as a hypothesis with a repro. A finding is confirmed only when its repro fails, and fixed only when that repro passes.
-
 **`/change share`: put it on the pull request.** Publish the record as a pull request artifact on the head commit, with the `gh pr-artifact` extension or the REST API. Post each decision made in the session that isn't already on the pull request as a comment. Both are visible to others, so ask first each time and say exactly what will be posted. Artifacts are opt-in for each viewer while GitHub's preview lasts.
 
-**`/change ready`: apply the gate.** The change is ready only if every decisive check is verified at the current commit, no confirmed finding is open, every decision the owner must make has been made, and `changes.mjs --check` passes. Otherwise say exactly what blocks it. If checks can only run later, say plainly that Ready waits on them and on whom. Set the stage to Ready only when the gate passes, and to Landed once it is merged. An abandoned change shows the single stage Abandoned.
+**`/change ready`: apply the gate.** The change is ready only if every decisive check is verified at the current commit, no must-fix finding is unsettled (`/cold-review` settles them), every decision the owner must make has been made, and `changes.mjs --check` passes. Otherwise say exactly what blocks it. If checks can only run later, say plainly that Ready waits on them and on whom. Set the stage to Ready only when the gate passes, and to Landed once it is merged. An abandoned change shows the single stage Abandoned.
 
 After any mode that changes the record, rewrite its 30-second part so it is true now, and update the commit in its path line. Then open the page in a browser and check that it renders and nothing is wider than the page before reporting.
 
