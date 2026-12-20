@@ -21,7 +21,7 @@ Before adding a line, check that it will still be true once the case that prompt
 
 ## Checks
 
-- After editing `skills/change/template.html`, open it in a browser at 375px and at desktop width, in light and dark: it renders and nothing is wider than the page.
+- After editing `skills/change/template.html`, open it in a browser at 375px and at desktop width: it renders and nothing is wider than the page.
 
 ## Working agreements
 

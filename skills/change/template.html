@@ -109,40 +109,47 @@
 /* kine-tokens:end */
 * {box-sizing:border-box}
 html {background:var(--kine-color-surface-sheet)}
-body {margin:0; color:var(--kine-color-text-primary); font-family:var(--kine-type-prose-font-family); font-size:var(--kine-type-prose-font-size); font-weight:var(--kine-type-prose-font-weight); line-height:var(--kine-type-prose-line-height); letter-spacing:var(--kine-type-prose-letter-spacing); --chev:var(--kine-space-6); --idw:calc(var(--kine-space-8) + var(--kine-space-1)); --gap:var(--kine-space-2); --page:calc(70ch + 80px)}
+body {--face:-apple-system, BlinkMacSystemFont, var(--kine-type-prose-font-family); margin:0; color:var(--kine-color-text-primary); font-family:var(--face); font-size:var(--kine-type-prose-font-size); font-weight:var(--kine-type-prose-font-weight); line-height:var(--kine-type-prose-line-height); letter-spacing:var(--kine-type-prose-letter-spacing); --chev:var(--kine-space-6); --idw:calc(var(--kine-space-8) + var(--kine-space-1)); --gap:var(--kine-space-2); --page:calc(70ch + 80px)}
 .lbl, .stages, thead th, dt, [data-ev], .meta, .ref, .count {font-family:var(--kine-type-label-font-family); font-size:var(--kine-type-label-font-size); font-weight:var(--kine-type-label-font-weight); line-height:var(--kine-type-label-line-height); letter-spacing:var(--kine-type-label-letter-spacing); text-transform:var(--kine-type-label-text-transform)}
 code {font-family:var(--kine-type-ui-font-family); font-size:0.85em; text-transform:none; letter-spacing:0; white-space:nowrap; padding:0 0.25em; background:var(--kine-color-surface-chrome); border-radius:var(--kine-radius-small)}
 a {color:var(--kine-color-text-link); text-underline-offset:var(--kine-space-1)}
 
 main {max-width:var(--page); margin:0 auto; padding:0 var(--kine-space-4) var(--kine-space-16)}
 
-/* Where this page sits: repo / branch @ commit / change, then the change's stage. */
-nav {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--kine-space-2) var(--kine-space-6); padding:var(--kine-space-4) 0}
-nav .path {font-family:var(--kine-type-label-font-family); font-size:var(--kine-type-label-font-size); line-height:var(--kine-type-label-line-height); color:var(--kine-color-text-secondary)}
+/* Where this page sits: repo / branch @ commit / change, then the change's stage. One row across the page. */
+nav {display:flex; flex-wrap:nowrap; justify-content:space-between; align-items:baseline; gap:var(--kine-space-6); padding:var(--kine-space-3) var(--kine-space-6)}
+nav .path {min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-family:var(--kine-type-label-font-family); font-size:var(--kine-type-label-font-size); line-height:var(--kine-type-label-line-height); color:var(--kine-color-text-secondary)}
 nav .path i {font-style:normal; color:var(--kine-color-text-tertiary); margin:0 0.4em}
 nav .path .here {color:var(--kine-color-text-primary)}
 nav code {padding:0; background:none; font-size:inherit}
-.stages {display:flex; margin:0; padding:0; list-style:none; color:var(--kine-color-text-tertiary)}
+.stages {display:flex; flex-shrink:0; margin:0; padding:0; list-style:none; white-space:nowrap; color:var(--kine-color-text-tertiary)}
 .stages li + li::before {content:"›"; margin:0 var(--kine-space-2)}
 .stages [aria-current] {color:var(--kine-color-text-primary)}
+/* On a phone only the current stage shows, so the path keeps its room. */
+@media (max-width: 40rem) {nav {padding:var(--kine-space-3) var(--kine-space-4)} .stages li:not([aria-current]) {display:none} .stages li::before {content:none !important}}
 code.sha {cursor:copy; color:var(--kine-color-text-secondary)}
 code.sha[data-copied]::after {content:" · " attr(data-copied); color:var(--kine-color-text-tertiary)}
 
-h1 {margin:var(--kine-space-8) 0 0; font-family:var(--kine-type-title-font-family); font-size:var(--kine-type-title-font-size); font-weight:var(--kine-type-title-font-weight); line-height:var(--kine-type-title-line-height); letter-spacing:var(--kine-type-title-letter-spacing)}
+h1 {margin:var(--kine-space-8) 0 0; font-family:var(--face); font-size:var(--kine-type-title-font-size); font-weight:var(--kine-type-title-font-weight); line-height:var(--kine-type-title-line-height); letter-spacing:var(--kine-type-title-letter-spacing)}
 .verdict {margin:var(--kine-space-2) 0 var(--kine-space-8)}
 /* Headings: the title's face one step down. Weight is kept for claims. */
-h2, details.sec > summary {font-family:var(--kine-type-title-font-family); font-size:var(--kine-font-size-22); font-weight:var(--kine-type-title-font-weight); line-height:var(--kine-type-title-line-height); letter-spacing:var(--kine-type-title-letter-spacing); color:var(--kine-color-text-primary)}
+h2, details.sec > summary {font-family:var(--face); font-size:var(--kine-font-size-22); font-weight:var(--kine-type-title-font-weight); line-height:var(--kine-type-title-line-height); letter-spacing:var(--kine-type-title-letter-spacing); color:var(--kine-color-text-primary)}
 
-dl.glance {display:grid; grid-template-columns:max-content 1fr; align-items:baseline; gap:var(--kine-space-2) var(--kine-space-4); margin:0 0 var(--kine-space-8)}
-dl.glance dt {color:var(--kine-color-text-secondary); white-space:nowrap}
-dl.glance dd {margin:0}
-dl.glance dd > [data-ev]:first-child {margin-right:var(--kine-space-2)}
-dl.glance .next {color:var(--kine-color-text-primary)}
+/* The 30-second part: what's left before this can land, each with who does it. Done items sink and fade. */
+ul.todo {margin:0 0 var(--kine-space-8); padding:0; list-style:none}
+ul.todo li {display:grid; grid-template-columns:var(--kine-space-6) 1fr auto; column-gap:var(--gap); align-items:baseline; padding:var(--kine-space-1) 0}
+ul.todo li::before {content:"○"; color:var(--kine-color-text-tertiary); font-family:var(--kine-type-label-font-family)}
+ul.todo li.done {color:var(--kine-color-text-tertiary)}
+ul.todo li.done::before {content:"✓"}
+ul.todo .who {font-family:var(--kine-type-label-font-family); font-size:var(--kine-type-label-font-size); letter-spacing:var(--kine-type-label-letter-spacing); text-transform:var(--kine-type-label-text-transform); color:var(--kine-color-text-tertiary); white-space:nowrap}
 
 h2 {margin:0 0 var(--kine-space-3)}
 h2 .ref {font-size:var(--kine-type-label-font-size)}
 table {border-collapse:collapse; width:100%; margin:0 0 var(--kine-space-8)}
-table.matrix {table-layout:fixed}
+table {table-layout:fixed}
+/* Two-column tables (the checks): the state column takes less room than the claim. Chrome ignores max() here. */
+table:not(.matrix) thead th:last-child {width:30%}
+@media (max-width: 40rem) {table:not(.matrix) thead th:last-child {width:40%}}
 table.matrix th:first-child {width:44%}
 table:has(+ .result) {margin-bottom:var(--kine-space-3)}
 .result {margin:0 0 var(--kine-space-8)}
@@ -243,9 +250,52 @@ svg.fig [data-ev=unknown] {stroke-dasharray:var(--kine-stroke-style-dotted-dasha
 .steps .off {display:none}
 .steps .step-note [data-ev] {margin-right:var(--kine-space-2)}
 .steps .step-note {margin:var(--kine-space-2) 0 0; font-size:var(--kine-font-size-15); line-height:var(--kine-font-line-height-ui)}
+
+/* The changes: chapters built by changes.mjs. Every changed file is listed; only the lines that decide
+   the behaviour are shown. Changed lines are marked by gutter signs and one neutral tint, never by colour. */
+.changes {margin:0 0 var(--kine-space-8)}
+.changes .summary-line {margin:0 0 var(--kine-space-2); color:var(--kine-color-text-tertiary)}
+.changes .summary-line code {background:none; padding:0; font-size:inherit}
+details.ch {border-top:var(--kine-stroke-width-hairline) solid var(--kine-color-line-rule)}
+details.ch:last-child {border-bottom:var(--kine-stroke-width-hairline) solid var(--kine-color-line-rule)}
+details.ch > summary {display:grid; grid-template-columns:var(--idw) 1fr auto var(--kine-space-4); column-gap:var(--gap); align-items:baseline; padding:var(--kine-space-3) 0}
+details.ch > summary .t {font-weight:var(--kine-font-weight-semibold)}
+details.ch > summary .fs {color:var(--kine-color-text-tertiary); white-space:nowrap}
+details.ch > summary::after {content:"▸"; justify-self:end; color:var(--kine-color-text-tertiary); font-family:var(--kine-type-label-font-family); font-size:var(--kine-type-ui-font-size)}
+details.ch[open] > summary::after {content:"▾"}
+details.ch > summary:hover::after {color:var(--kine-color-text-primary)}
+details.ch > .body {margin:0 0 var(--kine-space-4) calc(var(--idw) + var(--gap))}
+.note-ch p {margin:0 0 var(--kine-space-3)}
+.note-ch [data-ev] {margin-right:var(--kine-space-2)}
+a.to {color:inherit; text-decoration:underline dotted var(--kine-color-text-tertiary); text-underline-offset:var(--kine-space-1)}
+a.to:hover, a.to:focus {color:var(--kine-color-text-link); text-decoration-color:currentColor}
+.x > .lbl {margin:0 0 var(--kine-space-1); color:var(--kine-color-text-secondary); text-transform:none}
+.x > .lbl code {background:none; padding:0}
+pre.diff {margin:0; padding:var(--kine-space-2) 0; overflow-x:auto; background:var(--kine-color-surface-canvas); border:var(--kine-stroke-width-hairline) solid var(--kine-color-line-rule); font-family:var(--kine-type-ui-font-family); font-size:var(--kine-type-ui-font-size); line-height:1.6}
+pre.diff .l {display:grid; grid-template-columns:4ch 2ch 1fr; min-width:max-content; padding-right:var(--kine-space-3); color:var(--kine-color-text-secondary)}
+pre.diff.prose .l {min-width:0; white-space:pre-wrap; overflow-wrap:anywhere}
+pre.diff i {font-style:normal; text-align:right; padding-right:var(--kine-space-2); color:var(--kine-color-text-tertiary); user-select:none}
+pre.diff b {font-weight:inherit; text-align:center; user-select:none}
+pre.diff [data-k=add] {color:var(--kine-color-text-primary); background:var(--kine-color-surface-chrome)}
+pre.diff [data-k=del] {color:var(--kine-color-text-tertiary)}
+/* Words changed within a line: struck through where removed, a deeper tint where added. */
+pre.diff mark {color:inherit; background:none}
+pre.diff [data-k=add] mark {background:var(--kine-color-line-rule); border-radius:var(--kine-radius-small)}
+pre.diff [data-k=del] mark {text-decoration:line-through}
+.x.flash pre.diff {outline:var(--kine-stroke-width-emphasis) solid var(--kine-color-selection-focus)}
+ul.files {margin:0; padding:0; list-style:none; font-size:var(--kine-font-size-15); line-height:var(--kine-font-line-height-ui)}
+ul.files .f {display:flex; justify-content:space-between; gap:var(--kine-space-4); padding:var(--kine-space-1) 0}
+ul.files .x {margin:var(--kine-space-1) 0 var(--kine-space-3)}
+ul.files code {background:none; padding:0}
+ul.files .dir {color:var(--kine-color-text-tertiary); overflow-wrap:anywhere}
+ul.files .f > .lbl {color:var(--kine-color-text-tertiary); white-space:nowrap}
 </style>
 </head>
 <body>
+<nav>
+  <span class="path">‹repo›<i>/</i>‹branch›<i>@</i><code class="sha" title="‹DD Mon YYYY› · click to copy">‹commit›</code><i>/</i><span class="here">‹YYYY-MM-DD-slug›</span></span>
+  <ol class="stages" aria-label="Stage"><li aria-current="step">Drafting</li><li>Building</li><li>Ready</li><li>Landed</li></ol>
+</nav>
 <main>
 <!--
   A /change record. Copy this file to .changes/<id>.html, delete this comment, and fill it in; it carries
@@ -275,20 +325,20 @@ svg.fig [data-ev=unknown] {stroke-dasharray:var(--kine-stroke-style-dotted-dasha
                          <input type="range" min="1" max="2" value="1" aria-label="Step">
                          <p class="step-note" data-step="1">…</p><p class="step-note" data-step="2">…</p></div>
   There is no arrowhead style: show direction by order and labels.
+
+  The changes: chapters by what they do. Link a phrase in a chapter's note to the lines that make it true
+  with <a class="to" href="#C1-1">…</a>; C1-1 is chapter 1's first excerpt.
 -->
-<nav>
-  <span class="path">‹repo›<i>/</i>‹branch›<i>@</i><code class="sha" title="‹DD Mon YYYY› · click to copy">‹commit›</code><i>/</i><span class="here">‹YYYY-MM-DD-slug›</span></span>
-  <ol class="stages" aria-label="Stage"><li aria-current="step">Drafting</li><li>Building</li><li>Ready</li><li>Landed</li></ol>
-</nav>
 <h1>‹What changes, in plain words›</h1>
 <p class="verdict">‹The conclusion so far and what blocks it, in one or two sentences. The checks hold the detail.›</p>
 
-<!-- The 30-second part: no more than about eight lines in all. -->
-<dl class="glance">
-  <dt>Ready</dt><dd>‹Yes, or no and what blocks it.›</dd>
-  <dt>Unproven</dt><dd>‹What nobody has checked yet, or “Nothing”.›</dd>
-  <dt class="next">Next →</dt><dd>‹The next step, and whose it is.›</dd>
-</dl>
+<!-- The 30-second part: what's left before this can land, one line each with who does it, at most about six.
+     An unchecked claim is an open item ("Try the install"). Done items go last; passed checks fold into one line ("3 checks pass"), and any check not passed is an open item above. -->
+<ul class="todo">
+  <li><span>‹The next step›</span><span class="who">‹who›</span></li>
+  <li><span>‹Something nobody has checked yet, worded as the step that checks it›</span><span class="who">‹who›</span></li>
+  <li class="done"><span>‹N checks pass›</span><a class="ref" href="#checks">Checks</a></li>
+</ul>
 
 <h2>What changed</h2>
 <figure class="solution">
@@ -311,7 +361,7 @@ svg.fig [data-ev=unknown] {stroke-dasharray:var(--kine-stroke-style-dotted-dasha
   <figcaption>‹What to notice, in a sentence.› The new part ran<a class="ref" href="#E1">E1</a>; the dashed link is read from the code, not run.</figcaption>
 </figure>
 
-<h2>Checks that decide success</h2>
+<h2 id="checks">Checks that decide success</h2>
 <table>
   <thead><tr><th>Check</th><th>State</th></tr></thead>
   <tbody>
@@ -320,6 +370,11 @@ svg.fig [data-ev=unknown] {stroke-dasharray:var(--kine-stroke-style-dotted-dasha
     <tr><th scope="row">‹A check read from code, not run›<span class="note">‹Why it could not run here.›</span></th><td><span data-ev="claimed">Read</span></td></tr>
   </tbody>
 </table>
+
+<h2>The changes</h2>
+<!-- Built by changes.mjs from .changes/<id>/chapters.json; edit that file, not this section. -->
+<!-- changes:start -->
+<!-- changes:end -->
 
 <details class="sec">
 <summary>Findings<span class="count">1</span></summary>
@@ -361,7 +416,7 @@ function reveal(id) {
   return true;
 }
 document.addEventListener('click', (e) => {
-  const ref = e.target.closest('a.ref');
+  const ref = e.target.closest('a.ref, a.to');
   if (ref && reveal(ref.hash.slice(1))) { e.preventDefault(); history.replaceState(null, '', ref.hash); return; }
   const sha = e.target.closest('code.sha');
   if (sha && navigator.clipboard) navigator.clipboard.writeText(sha.textContent).then(() => {
@@ -411,6 +466,7 @@ function step(input) {
 }
 for (const s of document.querySelectorAll(".steps > input")) { s.addEventListener("input", () => step(s)); step(s); }
 if (location.hash) reveal(location.hash.slice(1));
+addEventListener('hashchange', () => reveal(location.hash.slice(1)));
 </script>
 </body>
 </html>

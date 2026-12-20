@@ -64,7 +64,16 @@ Review depends on the risk, so prototyping doesn't slow down:
 - **Contracts and subtle logic** get an independent review. The reviewer gets the code, the checks and the brief, not the author's conclusions. A model from another vendor sees different blind spots. A fork of the author's session is separate, not independent: it shares the author's conclusions.
 - **An agent's approval never counts as the owner's.**
 - **Derive checks from outside the code they check.** Use the request, a spec, a reference implementation or a measurement. When one agent writes the code, its tests and its oracle, they share its assumptions.
-- **A check needs a control.** Before trusting a pass, break the thing on purpose and see the check fail. A misspelled firewall rule once passed `tsc`, so "no new type errors" would have read as proof that the rules were right.
+- **A check needs a control.** Before trusting a pass, break the thing on purpose and see the check fail. A misspelled firewall rule once passed `tsc`, so "no new type errors" would have read as proof that the rules were right. A skipped test reads as green too, and an empty precheck before a deletion may be reading the wrong place.
+- **Bound the review.** The change says what it doesn't promise. A finding outside that is minor; a regression is a finding anywhere. After three rounds, or two must-fix rounds in a row on one component, stop and take it back to the owner: the contract is probably wrong.
+
+## Supply chain
+
+Everything an agent installs runs with your credentials, and agents reach for the latest version by default.
+
+- Pin what runs: `npx foo@1.2.3`, not `npx foo` or `pnpm dlx foo`; CI actions by commit SHA, not tag.
+- Let new releases age before adopting them (pnpm's `minimumReleaseAge`). A compromised release is usually caught within days.
+- Skills, plugins and MCP servers are instructions that run with the agent's permissions. Read one before installing it, and pin it to a commit.
 
 ## Measurement hygiene
 
@@ -79,7 +88,7 @@ Review depends on the risk, so prototyping doesn't slow down:
 When an agent or a person gets something wrong, fix it at the highest level that works:
 
 1. **Eliminate:** change the code or the setup so the mistake can't happen.
-2. **Detect:** a test, type or lint rule, with an error message that teaches the fix.
+2. **Detect:** a test, type or lint rule, with an error message that teaches the fix. A comment that claims a property ("dev-only", "safe because…") points to the check that enforces it, or becomes one.
 3. **Verify:** a runtime check or an invariant.
 4. **Prose, last:** a line in `AGENTS.md`. Keep these few.
 
