@@ -16,7 +16,7 @@ Reviewing someone else's pull request? Skip to [Reviewer mode](#reviewer-mode).
 
 - **Contract:** what the change does, the checks that decide success, and the **bound**: what it doesn't promise, so the reviewer knows where good enough ends. A claim no code can fully keep (a guard over command text, a parser over open input) gets its bound here, or the review never converges.
 - **Decisions:** every trade-off the person accepted, especially each concern you raised that they waved through, with their reason in their words and who decided. Ask for any reason you don't have; a decision is theirs to make and yours to record.
-- **The changes:** built and passing `changes.mjs --check`, so the reviewer sees every file.
+- **The changes:** every changed file accounted for, so the reviewer sees all of them. With `/change`, built and passing `changes.mjs --check`. Without it, a list of every file in the diff, untracked ones included, each with a line on what it does.
 
 From here the change's **scope is frozen**: only fixes to findings land in it. New work, however small, is a new change.
 
@@ -24,7 +24,7 @@ From here the change's **scope is frozen**: only fixes to findings land in it. N
 
 Start one subagent with exactly this brief and nothing of yours:
 
-> Read `<this skill's folder>/reviewer.md` and follow it for `.changes/<id>.html`, round <n>. <From round 2: "Review what changed after <sha>. The previous report is `.changes/<id>/review-<n-1>.md`.">
+> Read `<this skill's folder>/reviewer.md` and follow it for `<the record's path>`, round <n>. <From round 2: "Review what changed after <sha>. The previous report is `.changes/<id>/review-<n-1>.md`.">
 
 It writes its report to `.changes/<id>/review-<n>.md`. For contracts and subtle logic, you can also hand the same brief to a second model, ideally from another vendor: it has different blind spots.
 

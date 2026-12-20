@@ -9,7 +9,7 @@
 // The script pulls the lines, escapes them and counts the files. It fails when a changed file is in no chapter,
 // a chapter names a file that didn't change, or an excerpt's text is missing, ambiguous or unchanged.
 // It warns when an evidence item or a caption runs past 50 words, or an evidence item is only a gap.
-// With --check it writes nothing and also fails when the diff has moved since the build.
+// With --check it writes nothing and also fails when the diff or chapters.json has moved since the build.
 // Usage: node <this skill's folder>/changes.mjs [--check] .changes/<id>.html
 
 import fs from 'node:fs';
@@ -22,7 +22,8 @@ const check = args.includes('--check');
 const page = args.find((a) => !a.startsWith('--'));
 if (!page) { console.error('Usage: changes.mjs [--check] .changes/<id>.html'); process.exit(1); }
 const dir = page.replace(/\.html$/, '');
-const spec = JSON.parse(fs.readFileSync(path.join(dir, 'chapters.json'), 'utf8'));
+const chapters = fs.readFileSync(path.join(dir, 'chapters.json'), 'utf8');
+const spec = JSON.parse(chapters);
 // quotePath off: git prints a non-ASCII path as-is, not C-quoted, so it names a real file.
 const git = (...a) => {
   try { return execFileSync('git', ['-c', 'core.quotePath=false', ...a], { encoding: 'utf8', maxBuffer: 1 << 28 }); }
@@ -47,7 +48,8 @@ for (const f of untracked) stats.set(f, { add: lines(f).length, del: 0, binary: 
 const dirty = git('status', '--porcelain', '--', ...stats.keys()).trim() !== '';
 const at = head + (dirty ? '+dirty' : '');
 const patch = git('diff', '--no-renames', start) + untracked.map((f) => git('diff', '--no-index', '--', '/dev/null', f)).join('');
-const hash = crypto.createHash('sha256').update(patch).digest('hex').slice(0, 12);
+// The hash covers the diff and the chapters, so --check fails when either has moved since the build.
+const hash = crypto.createHash('sha256').update(patch).update('\0').update(chapters).digest('hex').slice(0, 12);
 
 // One file's lines in new-file order; a removed line sits before the line that replaced it.
 function rows(file) {
@@ -181,7 +183,7 @@ for (const [, id, item] of text.matchAll(/<details class="ev" id="(E\d+)">([\s\S
 if (!re.test(text)) errors.push(`${page} has no <!-- changes:start --> … <!-- changes:end --> markers`);
 if (check) {
   const built = text.match(/data-diff="([0-9a-f]+)"/)?.[1];
-  if (built !== hash) errors.push(`the diff has moved since the section was built (${built || 'never built'} → ${hash}); rebuild it`);
+  if (built !== hash) errors.push(`the diff or chapters.json has moved since the section was built (${built || 'never built'} → ${hash}); rebuild it`);
 }
 for (const w of warnings) console.error('warning: ' + w);
 if (errors.length) { for (const e of errors) console.error('error: ' + e); process.exit(1); }

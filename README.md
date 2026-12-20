@@ -1,6 +1,6 @@
 # engineering-software
 
-Building softwares with coding agents.
+Building software with coding agents.
 
 > A handoff is complete when the next person can explain what changed, check the evidence and decide what to do next without reconstructing the conversation.
 

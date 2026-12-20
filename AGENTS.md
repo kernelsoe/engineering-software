@@ -22,6 +22,7 @@ Before adding a line, check that it will still be true once the case that prompt
 
 ## Checks
 
+- After editing `skills/change/changes.mjs`, run `node --test test/`. Each bug it fixes adds a test there that fails first.
 - After editing `skills/change/template.html`, open it in a browser at 375px and at desktop width: it renders and nothing is wider than the page.
 
 ## Working agreements
