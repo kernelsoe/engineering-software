@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>‹Title› · ‹repo›</title>
+<style>
+/* kine-tokens:start */
+:root {
+  --kine-color-blue-700: #2a55d8;
+  --kine-color-blue-alpha-10: rgb(42 85 216 / 0.1);
+  --kine-color-green-100: #dfefd8;
+  --kine-color-green-700: #2f6a2a;
+  --kine-color-ink-300: #b9b4a9;
+  --kine-color-ink-500: #67635a;
+  --kine-color-ink-600: #57534b;
+  --kine-color-ink-900: #1c1b18;
+  --kine-color-line-diagram: var(--kine-color-ink-900);
+  --kine-color-line-rule: var(--kine-color-ink-300);
+  --kine-color-paper-100: #f7f5ef;
+  --kine-color-paper-200: #efece4;
+  --kine-color-paper-50: #fcfbf8;
+  --kine-color-pink-700: #a3285a;
+  --kine-color-red-100: #f8dedb;
+  --kine-color-red-700: #a62219;
+  --kine-color-selection-fill: var(--kine-color-blue-alpha-10);
+  --kine-color-selection-focus: var(--kine-color-blue-700);
+  --kine-color-surface-canvas: var(--kine-color-paper-100);
+  --kine-color-surface-chrome: var(--kine-color-paper-200);
+  --kine-color-surface-sheet: var(--kine-color-paper-50);
+  --kine-color-text-link: var(--kine-color-blue-700);
+  --kine-color-text-primary: var(--kine-color-ink-900);
+  --kine-color-text-secondary: var(--kine-color-ink-600);
+  --kine-color-text-tertiary: var(--kine-color-ink-500);
+  --kine-color-violet-100: #e9e3f8;
+  --kine-color-violet-700: #5a3db0;
+  --kine-color-yellow-700: #7f5c08;
+  --kine-evidence-origin-agent-glyph: "*";
+  --kine-evidence-origin-agent-ink: var(--kine-color-violet-700);
+  --kine-evidence-origin-agent-line-dasharray: var(--kine-stroke-style-dashed-dasharray);
+  --kine-evidence-origin-agent-tint: var(--kine-color-violet-100);
+  --kine-evidence-origin-human-ink: var(--kine-color-ink-900);
+  --kine-evidence-origin-observed-glyph: "=";
+  --kine-evidence-origin-observed-ink: var(--kine-color-green-700);
+  --kine-evidence-origin-observed-tint: var(--kine-color-green-100);
+  --kine-evidence-state-failed-glyph: "×";
+  --kine-evidence-state-failed-ink: var(--kine-color-red-700);
+  --kine-evidence-state-failed-tint: var(--kine-color-red-100);
+  --kine-evidence-state-hypothesis-glyph: "†";
+  --kine-evidence-state-hypothesis-ink: var(--kine-color-pink-700);
+  --kine-evidence-state-stale-glyph: "!";
+  --kine-evidence-state-stale-ink: var(--kine-color-yellow-700);
+  --kine-evidence-state-unknown-glyph: "?";
+  --kine-evidence-state-unknown-ink: var(--kine-color-ink-500);
+  --kine-font-family-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+  --kine-font-family-serif: "Source Serif 4", "Source Serif Pro", "Iowan Old Style", "Georgia", serif;
+  --kine-font-line-height-label: 1.3;
+  --kine-font-line-height-prose: 1.6;
+  --kine-font-line-height-tight: 1.15;
+  --kine-font-line-height-ui: 1.45;
+  --kine-font-size-11: 11px;
+  --kine-font-size-12: 12px;
+  --kine-font-size-13: 13px;
+  --kine-font-size-15: 15px;
+  --kine-font-size-17: 17px;
+  --kine-font-size-22: 22px;
+  --kine-font-size-30: 30px;
+  --kine-font-weight-medium: 500;
+  --kine-font-weight-regular: 400;
+  --kine-font-weight-semibold: 600;
+  --kine-radius-small: 2px;
+  --kine-space-1: 4px;
+  --kine-space-16: 64px;
+  --kine-space-2: 8px;
+  --kine-space-3: 12px;
+  --kine-space-4: 16px;
+  --kine-space-6: 24px;
+  --kine-space-8: 32px;
+  --kine-stroke-style-dashed-dasharray: 6px 4px;
+  --kine-stroke-style-dotted-dasharray: 0.01px 3.5px;
+  --kine-stroke-style-dotted-linecap: round;
+  --kine-stroke-width-emphasis: 2.5px;
+  --kine-stroke-width-hairline: 1px;
+  --kine-stroke-width-rule: 1.5px;
+  --kine-type-diagram-font-family: var(--kine-font-family-mono);
+  --kine-type-diagram-font-size: var(--kine-font-size-12);
+  --kine-type-diagram-font-weight: var(--kine-font-weight-medium);
+  --kine-type-diagram-letter-spacing: 0.7px;
+  --kine-type-diagram-text-transform: uppercase;
+  --kine-type-label-font-family: var(--kine-font-family-mono);
+  --kine-type-label-font-size: var(--kine-font-size-11);
+  --kine-type-label-font-weight: var(--kine-font-weight-medium);
+  --kine-type-label-letter-spacing: 0.9px;
+  --kine-type-label-line-height: var(--kine-font-line-height-label);
+  --kine-type-label-text-transform: uppercase;
+  --kine-type-prose-font-family: var(--kine-font-family-serif);
+  --kine-type-prose-font-size: var(--kine-font-size-17);
+  --kine-type-prose-font-weight: var(--kine-font-weight-regular);
+  --kine-type-prose-letter-spacing: 0px;
+  --kine-type-prose-line-height: var(--kine-font-line-height-prose);
+  --kine-type-title-font-family: var(--kine-font-family-serif);
+  --kine-type-title-font-size: var(--kine-font-size-30);
+  --kine-type-title-font-weight: var(--kine-font-weight-regular);
+  --kine-type-title-letter-spacing: -0.3px;
+  --kine-type-title-line-height: var(--kine-font-line-height-tight);
+  --kine-type-ui-font-family: var(--kine-font-family-mono);
+  --kine-type-ui-font-size: var(--kine-font-size-13);
+}
+/* kine-tokens:end */
+* {box-sizing:border-box}
+html {background:var(--kine-color-surface-sheet)}
+body {margin:0; color:var(--kine-color-text-primary); font-family:var(--kine-type-prose-font-family); font-size:var(--kine-type-prose-font-size); font-weight:var(--kine-type-prose-font-weight); line-height:var(--kine-type-prose-line-height); letter-spacing:var(--kine-type-prose-letter-spacing); --chev:var(--kine-space-6); --idw:calc(var(--kine-space-8) + var(--kine-space-1)); --gap:var(--kine-space-2); --page:calc(70ch + 80px)}
+.lbl, .stages, thead th, dt, [data-ev], .meta, .ref, .count {font-family:var(--kine-type-label-font-family); font-size:var(--kine-type-label-font-size); font-weight:var(--kine-type-label-font-weight); line-height:var(--kine-type-label-line-height); letter-spacing:var(--kine-type-label-letter-spacing); text-transform:var(--kine-type-label-text-transform)}
+code {font-family:var(--kine-type-ui-font-family); font-size:0.85em; text-transform:none; letter-spacing:0; white-space:nowrap; padding:0 0.25em; background:var(--kine-color-surface-chrome); border-radius:var(--kine-radius-small)}
+a {color:var(--kine-color-text-link); text-underline-offset:var(--kine-space-1)}
+
+main {max-width:var(--page); margin:0 auto; padding:0 var(--kine-space-4) var(--kine-space-16)}
+
+/* Where this page sits: repo / branch @ commit / change, then the change's stage. */
+nav {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--kine-space-2) var(--kine-space-6); padding:var(--kine-space-4) 0}
+nav .path {font-family:var(--kine-type-label-font-family); font-size:var(--kine-type-label-font-size); line-height:var(--kine-type-label-line-height); color:var(--kine-color-text-secondary)}
+nav .path i {font-style:normal; color:var(--kine-color-text-tertiary); margin:0 0.4em}
+nav .path .here {color:var(--kine-color-text-primary)}
+nav code {padding:0; background:none; font-size:inherit}
+.stages {display:flex; margin:0; padding:0; list-style:none; color:var(--kine-color-text-tertiary)}
+.stages li + li::before {content:"›"; margin:0 var(--kine-space-2)}
+.stages [aria-current] {color:var(--kine-color-text-primary)}
+code.sha {cursor:copy; color:var(--kine-color-text-secondary)}
+code.sha[data-copied]::after {content:" · " attr(data-copied); color:var(--kine-color-text-tertiary)}
+
+h1 {margin:var(--kine-space-8) 0 0; font-family:var(--kine-type-title-font-family); font-size:var(--kine-type-title-font-size); font-weight:var(--kine-type-title-font-weight); line-height:var(--kine-type-title-line-height); letter-spacing:var(--kine-type-title-letter-spacing)}
+.verdict {margin:var(--kine-space-2) 0 var(--kine-space-8)}
+/* Headings: the title's face one step down. Weight is kept for claims. */
+h2, details.sec > summary {font-family:var(--kine-type-title-font-family); font-size:var(--kine-font-size-22); font-weight:var(--kine-type-title-font-weight); line-height:var(--kine-type-title-line-height); letter-spacing:var(--kine-type-title-letter-spacing); color:var(--kine-color-text-primary)}
+
+dl.glance {display:grid; grid-template-columns:max-content 1fr; align-items:baseline; gap:var(--kine-space-2) var(--kine-space-4); margin:0 0 var(--kine-space-8)}
+dl.glance dt {color:var(--kine-color-text-secondary); white-space:nowrap}
+dl.glance dd {margin:0}
+dl.glance dd > [data-ev]:first-child {margin-right:var(--kine-space-2)}
+dl.glance .next {color:var(--kine-color-text-primary)}
+
+h2 {margin:0 0 var(--kine-space-3)}
+h2 .ref {font-size:var(--kine-type-label-font-size)}
+table {border-collapse:collapse; width:100%; margin:0 0 var(--kine-space-8)}
+table.matrix {table-layout:fixed}
+table.matrix th:first-child {width:44%}
+table:has(+ .result) {margin-bottom:var(--kine-space-3)}
+.result {margin:0 0 var(--kine-space-8)}
+th, td {padding:var(--kine-space-2) var(--kine-space-2); border-bottom:var(--kine-stroke-width-hairline) solid var(--kine-color-line-rule); text-align:left; vertical-align:baseline}
+th:first-child, td:first-child {padding-left:0}
+thead th {color:var(--kine-color-text-secondary)}
+tbody th {font-weight:inherit}
+.ref {margin-left:var(--kine-space-1); color:var(--kine-color-text-tertiary); text-decoration:none; text-transform:none}
+.ref:hover, .ref:focus {color:var(--kine-color-text-link); text-decoration:underline}
+.note {display:block; margin-top:var(--kine-space-1); padding-right:var(--kine-space-4); color:var(--kine-color-text-tertiary); font-size:var(--kine-font-size-15); line-height:var(--kine-font-line-height-ui)}
+.note [data-ev] {white-space:normal}
+.note code {white-space:normal; overflow-wrap:anywhere}
+
+/* Colour means evidence only; blue means clickable. Decided is plain: settled needs no colour. */
+[data-ev] {white-space:nowrap}
+td [data-ev] {white-space:normal}
+/* Settled cells are tinted, so a table reads at a glance as done and left. */
+td:has(> [data-ev=verified]) {background:var(--kine-evidence-origin-observed-tint)}
+td:has(> [data-ev=failed]) {background:var(--kine-evidence-state-failed-tint)}
+td {box-shadow:inset var(--kine-space-1) 0 0 var(--kine-color-surface-sheet)}
+thead .tally {display:flex; flex-wrap:wrap; gap:0 var(--kine-space-2); margin-top:var(--kine-space-1)}
+[data-ev]::before {margin-right:0.4em}
+[data-ev=verified] {color:var(--kine-evidence-origin-observed-ink)}
+[data-ev=verified]::before {content:var(--kine-evidence-origin-observed-glyph)}
+[data-ev=seen] {color:var(--kine-evidence-origin-human-ink)}
+[data-ev=claimed], [data-ev=proposed] {color:var(--kine-evidence-origin-agent-ink)}
+[data-ev=claimed]::before, [data-ev=proposed]::before {content:var(--kine-evidence-origin-agent-glyph)}
+[data-ev=unknown] {color:var(--kine-evidence-state-unknown-ink)}
+[data-ev=unknown]::before {content:var(--kine-evidence-state-unknown-glyph)}
+[data-ev=hypothesis] {color:var(--kine-evidence-state-hypothesis-ink)}
+[data-ev=hypothesis]::before {content:var(--kine-evidence-state-hypothesis-glyph)}
+[data-ev=failed] {color:var(--kine-evidence-state-failed-ink)}
+[data-ev=failed]::before {content:var(--kine-evidence-state-failed-glyph)}
+[data-ev=stale] {color:var(--kine-evidence-state-stale-ink)}
+[data-ev=stale]::before {content:var(--kine-evidence-state-stale-glyph)}
+[data-ev=decided] {color:var(--kine-color-text-secondary)}
+
+summary {list-style:none; cursor:pointer}
+summary::-webkit-details-marker {display:none}
+summary:focus-visible {outline:var(--kine-stroke-width-hairline) solid var(--kine-color-selection-focus); outline-offset:var(--kine-space-1)}
+
+/* Sections: a label, like the table headings, with its arrow hanging in the margin. */
+details.sec > summary {display:flex; flex-wrap:wrap; align-items:baseline; gap:0 var(--kine-space-4); padding:var(--kine-space-4) 0 var(--kine-space-2); margin-left:calc(-1 * var(--chev))}
+details.sec > summary::before {content:"▸"; width:var(--chev); margin-right:calc(-1 * var(--kine-space-4)); color:var(--kine-color-text-tertiary); font-family:var(--kine-type-label-font-family); font-size:var(--kine-type-ui-font-size)}
+details.sec[open] > summary::before {content:"▾"}
+details.sec > summary:hover::before {color:var(--kine-color-text-primary)}
+details.sec > summary .count {color:var(--kine-color-text-tertiary)}
+details.sec > summary .tally {display:flex; flex-wrap:wrap; gap:0 var(--kine-space-3)}
+details.sec > .body {padding:0 0 var(--kine-space-4)}
+
+/* Items: id column, then text. Findings, decisions and evidence share it. */
+.row {display:grid; grid-template-columns:var(--idw) 1fr; align-items:baseline; column-gap:var(--gap); padding:var(--kine-space-2) 0}
+.id {color:var(--kine-color-text-tertiary)}
+.row .head {display:inline; font-weight:var(--kine-font-weight-semibold)}
+.row .head::after {content:" "}
+.row .head [data-ev] {margin-right:var(--kine-space-2)}
+.sub {display:inline; margin:0}
+.sub [data-ev] {margin-right:var(--kine-space-2)}
+.meta {margin:var(--kine-space-1) 0 0; color:var(--kine-color-text-tertiary)}
+.meta code {background:none; padding:0; font-size:inherit}
+
+/* Evidence items fold; their arrow sits at the row's end so ids and text align with the rows above. */
+details.ev > summary {display:grid; grid-template-columns:var(--idw) 1fr auto var(--kine-space-4); column-gap:var(--gap); align-items:baseline; padding:var(--kine-space-2) 0}
+details.ev > summary::after {content:"▸"; justify-self:end; color:var(--kine-color-text-tertiary); font-family:var(--kine-type-label-font-family); font-size:var(--kine-type-ui-font-size)}
+details.ev[open] > summary::after {content:"▾"}
+details.ev > summary:hover, details.ev > summary:hover::after {color:var(--kine-color-text-primary)}
+details.ev > summary [data-ev] {justify-self:end}
+details.ev > .body {margin:0 calc(var(--kine-space-4) + var(--gap)) var(--kine-space-3) calc(var(--idw) + var(--gap))}
+details.ev > .body p {margin:0 0 var(--kine-space-1)}
+.flash > summary, .row.flash {background:var(--kine-color-selection-fill)}
+
+/* What changed: a figure chosen by the kind of change. Shapes take colour only from evidence marks. */
+figure.solution {margin:0 0 var(--kine-space-8)}
+figure.solution figcaption {margin-top:var(--kine-space-2); color:var(--kine-color-text-tertiary); font-size:var(--kine-font-size-15); line-height:var(--kine-font-line-height-ui)}
+.panel {padding:var(--kine-space-3); border:var(--kine-stroke-width-hairline) solid var(--kine-color-line-rule); background:var(--kine-color-surface-canvas)}
+.panel > .lbl {display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 var(--kine-space-2); margin:0 0 var(--kine-space-2); color:var(--kine-color-text-secondary)}
+.pair {display:grid; grid-template-columns:repeat(auto-fit, minmax(16rem, 1fr)); gap:var(--kine-space-4)}
+.panel img {display:block; width:100%; height:auto}
+svg.fig {display:block; width:100%; height:auto; overflow:visible}
+svg.fig :is(line, path, rect, ellipse, polyline, circle) {fill:none; stroke:var(--kine-color-line-diagram); stroke-width:var(--kine-stroke-width-rule); vector-effect:non-scaling-stroke}
+svg.fig rect {fill:var(--kine-color-surface-sheet)}
+svg.fig text {fill:var(--kine-color-text-primary); stroke:none; font-family:var(--kine-type-diagram-font-family); font-size:var(--kine-type-diagram-font-size); font-weight:var(--kine-type-diagram-font-weight); letter-spacing:var(--kine-type-diagram-letter-spacing); text-transform:var(--kine-type-diagram-text-transform)}
+svg.fig .quiet {stroke:var(--kine-color-line-rule)}
+svg.fig text.quiet {fill:var(--kine-color-text-tertiary)}
+svg.fig .touched {stroke-width:var(--kine-stroke-width-emphasis)}
+svg.fig [data-ev] {stroke:currentColor}
+svg.fig :is(text, tspan)[data-ev] {fill:currentColor; stroke:none}
+svg.fig rect[data-ev=verified] {fill:var(--kine-evidence-origin-observed-tint)}
+svg.fig rect:is([data-ev=claimed], [data-ev=proposed]) {fill:var(--kine-evidence-origin-agent-tint)}
+svg.fig rect[data-ev=failed] {fill:var(--kine-evidence-state-failed-tint)}
+svg.fig :is([data-ev=claimed], [data-ev=proposed]) {stroke-dasharray:var(--kine-evidence-origin-agent-line-dasharray)}
+svg.fig [data-ev=unknown] {stroke-dasharray:var(--kine-stroke-style-dotted-dasharray); stroke-linecap:var(--kine-stroke-style-dotted-linecap)}
+/* A slider over two screenshots, and a scrubber through the steps of a flow. */
+.compare {position:relative; display:grid}
+.compare > img {grid-area:1 / 1}
+.compare > img + img {clip-path:inset(0 0 0 var(--at, 50%))}
+.compare > input, .steps > input {width:100%; margin:var(--kine-space-2) 0 0; accent-color:var(--kine-color-selection-focus)}
+.steps .off {display:none}
+.steps .step-note [data-ev] {margin-right:var(--kine-space-2)}
+.steps .step-note {margin:var(--kine-space-2) 0 0; font-size:var(--kine-font-size-15); line-height:var(--kine-font-line-height-ui)}
+</style>
+</head>
+<body>
+<main>
+<!--
+  A /change record. Copy this file to .changes/<id>.html, delete this comment, and fill it in; it carries
+  its own styles and script, so it works in any repo. Replace every ‹…›. Delete example items you don't
+  need, and any section, figure included, that would have no items.
+
+  Evidence marks: data-ev="verified | failed | seen | claimed | unknown | stale | hypothesis | decided | proposed".
+  A mark's text is one word ("Passed", "Read", "Untested"); who runs it and when go in the note beside it.
+  Times are UTC. Colour means evidence only; blue means clickable.
+  Item ids: F (finding), D (decision), E (evidence). No log of work done: commits and evidence hold it.
+  Refer to an item with <a class="ref" href="#E1">E1</a>: it opens and highlights the target.
+  Settled table cells are tinted. Section and column tallies are counted from the marks; never write
+  counts by hand except .count.
+
+  What changed: show the change before and after, in whatever form fits it (a system, a behaviour, a UI,
+  a history). Draw it from real runs and keep the generator and its output in .changes/<id>/. Give every
+  part a mark. Colour shows how something is known; shape and label show the outcome, so a correct
+  "refused" is plain, not red. Use only these classes; they take every colour and line from the tokens:
+    .pair, .panel        side by side, each panel with a .lbl heading
+    svg.fig              shapes and text; .touched for what changed, .quiet for context, data-ev to mark
+    table.matrix         a grid, such as inputs × outcomes, with a mark in each cell
+    .compare             a slider over two screenshots:
+                         <div class="compare panel"><img src="‹id›/before.png" alt="Before"><img src="‹id›/after.png" alt="After">
+                         <input type="range" value="50" aria-label="Before and after"></div>
+    .steps               a scrubber, only for steps that follow each other in time:
+                         <div class="steps panel"><svg class="fig" …><g data-step="1">…</g><g data-step="2">…</g></svg>
+                         <input type="range" min="1" max="2" value="1" aria-label="Step">
+                         <p class="step-note" data-step="1">…</p><p class="step-note" data-step="2">…</p></div>
+  There is no arrowhead style: show direction by order and labels.
+-->
+<nav>
+  <span class="path">‹repo›<i>/</i>‹branch›<i>@</i><code class="sha" title="‹DD Mon YYYY› · click to copy">‹commit›</code><i>/</i><span class="here">‹YYYY-MM-DD-slug›</span></span>
+  <ol class="stages" aria-label="Stage"><li aria-current="step">Drafting</li><li>Building</li><li>Ready</li><li>Landed</li></ol>
+</nav>
+<h1>‹What changes, in plain words›</h1>
+<p class="verdict">‹The conclusion so far and what blocks it, in one or two sentences. The checks hold the detail.›</p>
+
+<!-- The 30-second part: no more than about eight lines in all. -->
+<dl class="glance">
+  <dt>Ready</dt><dd>‹Yes, or no and what blocks it.›</dd>
+  <dt>Unproven</dt><dd>‹What nobody has checked yet, or “Nothing”.›</dd>
+  <dt class="next">Next →</dt><dd>‹The next step, and whose it is.›</dd>
+</dl>
+
+<h2>What changed</h2>
+<figure class="solution">
+  <div class="pair">
+    <div class="panel"><p class="lbl"><span>Before · <code class="sha">‹base›</code></span><span data-ev="verified">Run</span></p>
+      <svg class="fig" viewBox="0 0 300 70" role="img" aria-label="‹What the before shows›">
+        <rect x="10" y="20" width="90" height="30"/><text x="55" y="40" text-anchor="middle">‹Part›</text>
+        <line x1="100" y1="35" x2="200" y2="35"/>
+        <rect x="200" y="20" width="90" height="30"/><text x="245" y="40" text-anchor="middle">‹Part›</text>
+      </svg></div>
+    <div class="panel"><p class="lbl"><span>After · <code class="sha">‹head›</code></span><span data-ev="verified">Run</span></p>
+      <svg class="fig" viewBox="0 0 300 70" role="img" aria-label="‹What the after shows›">
+        <rect class="quiet" x="10" y="20" width="70" height="30"/><text class="quiet" x="45" y="40" text-anchor="middle">‹Part›</text>
+        <line class="quiet" x1="80" y1="35" x2="115" y2="35"/>
+        <rect class="touched" data-ev="verified" x="115" y="20" width="70" height="30"/><text x="150" y="40" text-anchor="middle">‹New›</text>
+        <line data-ev="claimed" x1="185" y1="35" x2="220" y2="35"/>
+        <rect class="quiet" x="220" y="20" width="70" height="30"/><text class="quiet" x="255" y="40" text-anchor="middle">‹Part›</text>
+      </svg></div>
+  </div>
+  <figcaption>‹What to notice, in a sentence.› The new part ran<a class="ref" href="#E1">E1</a>; the dashed link is read from the code, not run.</figcaption>
+</figure>
+
+<h2>Checks that decide success</h2>
+<table>
+  <thead><tr><th>Check</th><th>State</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">‹What must be true›<span class="note">‹The command and what counts as a pass, or who looks at what.›</span></th><td><span data-ev="unknown">Untested</span><span class="note">‹Who runs it and when, if it can't run here.›</span></td></tr>
+    <tr><th scope="row">‹Another check›<span class="note">‹The command and the pass rule.›</span></th><td><span data-ev="verified">Passed</span><a class="ref" href="#E1">E1</a></td></tr>
+    <tr><th scope="row">‹A check read from code, not run›<span class="note">‹Why it could not run here.›</span></th><td><span data-ev="claimed">Read</span></td></tr>
+  </tbody>
+</table>
+
+<details class="sec">
+<summary>Findings<span class="count">1</span></summary>
+<div class="body">
+  <!-- Hypothesis until its repro fails (failed, worded "Confirmed"); fixed when the repro passes. -->
+  <div class="row" id="F1"><span class="id lbl">F1</span><div><div class="head"><span data-ev="hypothesis">Hypothesis</span>‹What might be wrong, as one sentence.›</div><p class="sub">‹Repro: how to show it.›</p></div></div>
+</div>
+</details>
+
+<details class="sec">
+<summary>Decisions<span class="count">2</span></summary>
+<div class="body">
+  <!-- Trade-offs in what the change does or promises. How this record is kept is never a decision. -->
+  <div class="row" id="D2"><span class="id lbl">D2</span><div><div class="head"><span data-ev="proposed">Proposed</span>‹A decision waiting on the owner.›</div><p class="sub">‹Why it's proposed.›</p></div></div>
+  <div class="row" id="D1"><span class="id lbl">D1</span><div><div class="head">‹A decision made.›</div><p class="sub">‹Why.›</p><p class="meta"><span data-ev="decided">Decided by ‹who› · ‹DD Mon›</span></p></div></div>
+</div>
+</details>
+
+<details class="sec">
+<summary>Evidence<span class="count">1</span></summary>
+<div class="body">
+<!-- The result only: the command lives in the check. -->
+<details class="ev" id="E1"><summary><span class="id lbl">E1</span><span>‹What was checked, in a few words›</span><span data-ev="verified">Verified</span></summary><div class="body">
+  <p>‹The result in a line or two›. Control: ‹what was broken on purpose, and that the check then failed›.</p>
+  <p class="meta">at <code class="sha">‹commit›</code> · ‹YYYY-MM-DD HH:MM› UTC</p></div></details>
+</div>
+</details>
+</main>
+<script>
+// Lightweight interactivity: refs open and highlight their target; commit hashes copy on click;
+// each section's tally is counted from its items, so it can't drift from them.
+function reveal(id) {
+  const t = document.getElementById(id);
+  if (!t) return false;
+  for (let p = t; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+  t.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');
+  setTimeout(() => t.classList.remove('flash'), 1600);
+  return true;
+}
+document.addEventListener('click', (e) => {
+  const ref = e.target.closest('a.ref');
+  if (ref && reveal(ref.hash.slice(1))) { e.preventDefault(); history.replaceState(null, '', ref.hash); return; }
+  const sha = e.target.closest('code.sha');
+  if (sha && navigator.clipboard) navigator.clipboard.writeText(sha.textContent).then(() => {
+    sha.dataset.copied = 'copied'; setTimeout(() => delete sha.dataset.copied, 1200);
+  });
+});
+const SETTLED = ['verified', 'seen', 'decided'];
+function tally(chips) {
+  const groups = new Map();
+  for (const chip of chips) {
+    if (!chip) continue;
+    const word = chip.textContent.trim().split(/[\s·]/)[0].toLowerCase();
+    const key = chip.dataset.ev + ' ' + word;
+    groups.set(key, (groups.get(key) || 0) + 1);
+  }
+  const rank = (k) => (SETTLED.includes(k.split(' ')[0]) ? 0 : 1);
+  const out = document.createElement('span');
+  out.className = 'tally';
+  for (const [key, n] of [...groups].sort((a, b) => rank(a[0]) - rank(b[0]))) {
+    const [ev, word] = key.split(' ');
+    const s = document.createElement('span');
+    s.dataset.ev = ev;
+    s.textContent = n + ' ' + word;
+    out.append(s);
+  }
+  return out;
+}
+for (const sec of document.querySelectorAll('details.sec')) {
+  const items = sec.querySelectorAll(':scope > .body > .row, :scope > .body > details.ev');
+  sec.querySelector(':scope > summary').append(tally([...items].map((i) => i.querySelector('[data-ev]'))));
+}
+// Each table column with marks gets its own tally under its heading.
+for (const table of document.querySelectorAll('table')) {
+  table.querySelectorAll('thead th').forEach((th, i) => {
+    const chips = [...table.querySelectorAll('tbody tr')].map((tr) => tr.children[i]?.querySelector('[data-ev]'));
+    if (i > 0 && chips.some(Boolean)) th.append(tally(chips));
+  });
+}
+// A slider over two screenshots; a scrubber that shows a flow up to the chosen step.
+for (const c of document.querySelectorAll(".compare > input")) c.addEventListener("input", () => c.parentElement.style.setProperty("--at", c.value + "%"));
+function step(input) {
+  const n = +input.value;
+  for (const el of input.parentElement.querySelectorAll("[data-step]")) {
+    const k = +el.dataset.step;
+    el.classList.toggle("off", el.classList.contains("step-note") ? k !== n : k > n);
+  }
+}
+for (const s of document.querySelectorAll(".steps > input")) { s.addEventListener("input", () => step(s)); step(s); }
+if (location.hash) reveal(location.hash.slice(1));
+</script>
+</body>
+</html>
