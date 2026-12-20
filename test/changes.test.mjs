@@ -1,5 +1,5 @@
 // Regression tests for skills/change/changes.mjs. Each case builds a scratch git repo and runs the script.
-// Run: node --test test/   (CHANGES_MJS=<path> runs them against another copy of the script.)
+// Run: node --test test/*.test.mjs   (CHANGES_MJS=<path> runs them against another copy of the script.)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

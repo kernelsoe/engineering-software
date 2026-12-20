@@ -26,15 +26,15 @@ Start one subagent with exactly this brief and nothing of yours:
 
 > Read `<this skill's folder>/reviewer.md` and follow it for `<the record's path>`, round <n>. <From round 2: "Review what changed after <sha>. The previous report is `.changes/<id>/review-<n-1>.md`.">
 
-It writes its report to `.changes/<id>/review-<n>.md`. For contracts and subtle logic, you can also hand the same brief to a second model, ideally from another vendor: it has different blind spots.
+It writes its report to `.changes/<id>/review-<n>.md`. Then run, cold and on the same diff, each other review pass the repo's agent guide requires for this kind of change: a code review command, or a second model, ideally from another vendor, which has different blind spots. A change that touches a trust boundary (auth, secrets, permissions, untrusted input, running someone else's code) also gets a security pass: the one the guide names, or ask the person which to use. Save each pass's report beside the reviewer's.
 
 ## 3. Settle every finding
 
-Add each must-fix finding to the record as a finding, and give it exactly one outcome:
+Add each must-fix finding, from every pass, to the record as a finding. A pass with severities of its own maps onto ours: a finding that breaks a check, breaks a claim inside the bound or is a regression is must-fix. Give each exactly one outcome:
 
 | Outcome | When | What you do |
 | --- | --- | --- |
-| **Fixed** | A real defect | Repair it with a test that fails on the code before the repair, recorded as evidence. A finding that is a pattern gets every instance fixed. Where the code falls short of what a comment or doc claims, fix the claim unless the person says it must hold. |
+| **Fixed** | A real defect | Repair it with a test that fails on the code before the repair, recorded as evidence. A finding that is a pattern gets every instance fixed. Where the code falls short of what a comment or doc claims, settle which is the contract: a guarantee others rely on stays and the code is fixed, and only the owner can lower it. |
 | **Decided** | A real trade-off: cost, scope, timing, taste | Ask the person. If they accept it, add a decision. |
 | **Discarded** | The finding is wrong | Only with the file and line that disproves it. "Probably fine" is a trade-off, so it goes to the person. |
 | **Open** | Unsettled at the round cap, or the person wants a human view | It stays in the record for the human reviewer. |

@@ -14,7 +14,7 @@ Each piece has one home, and the record is built from them:
 - **The branch** holds the code.
 - **The pull request**, if there is one, holds the shared context: the intent in its description, decisions and discussion in its comments and reviews, and shared records as artifacts.
 - **Runs** produce the evidence.
-- **The record** is a local view of all three, in `.changes/<id>.html` at the repo root. Its figure generator and raw run output go in `.changes/<id>/`. The folder is never committed: add `.changes/` to `.git/info/exclude`, not `.gitignore`, so no commit is needed and the head doesn't move. Anyone can rebuild a record from the branch, the pull request and fresh runs. Only what was observed once (a recording before a promotion) and who decided what can't be rebuilt, so those also go to the pull request.
+- **The record** is a local view of all three, in `.changes/<id>.html` at the repo root. Its figure generator and raw run output go in `.changes/<id>/`. The folder is never committed: add `.changes/` to the repo's exclude file (`git rev-parse --git-path info/exclude`, which also works in a linked worktree), not `.gitignore`, so no commit is needed and the head doesn't move. Anyone can rebuild a record from the branch, the pull request and fresh runs. Only what was observed once (a recording before a promotion) and who decided what can't be rebuilt, so those also go to the pull request.
 
 Start each record as a copy of `template.html` from this skill's folder and keep to its structure; delete the instruction comment from the copy. Edit the markup, not the style block or script: they carry the page's design and its tokens, so it works in any repo. Only in a repo that keeps its own design tokens in a CSS file, refresh the copied tokens after the tokens change: `node <this skill's folder>/inline-tokens.mjs <tokens.css> .changes/<id>.html`.
 
@@ -53,7 +53,7 @@ Start each record as a copy of `template.html` from this skill's folder and keep
 
 **`/change share`: put it on the pull request.** Publish the record as a pull request artifact on the head commit, with the `gh pr-artifact` extension or the REST API. Post each decision made in the session that isn't already on the pull request as a comment. Both are visible to others, so ask first each time and say exactly what will be posted. Artifacts are opt-in for each viewer while GitHub's preview lasts.
 
-**`/change ready`: apply the gate.** The change is ready only if every decisive check that can run before merge is verified at the current commit, the branch merges cleanly with its base (`git merge-tree --write-tree`) and the pull request's required CI is green at the head, no must-fix finding is unsettled (`/cold-review` settles them), every decision the owner must make has been made, and `changes.mjs --check` passes. Otherwise say exactly what blocks it. If a check that belongs before merge can't run here (credentials or hardware you don't have), say plainly that Ready waits on it and on whom. Set the stage to Ready only when the gate passes, and to Landed once it is merged. An abandoned change shows the single stage Abandoned.
+**`/change ready`: apply the gate.** The change is ready only if every decisive check that can run before merge is verified at the current commit, the branch merges cleanly with its base (`git merge-tree --write-tree`) and the required CI, where there is any, is green at the head (a required check that hasn't run blocks), no must-fix finding is unsettled (`/cold-review` settles them), every decision the owner must make has been made, and `changes.mjs --check` passes. Otherwise say exactly what blocks it. If a check that belongs before merge can't run here (credentials or hardware you don't have), say plainly that Ready waits on it and on whom. Set the stage to Ready only when the gate passes, and to Landed once it is merged. An abandoned change shows the single stage Abandoned.
 
 After any mode that changes the record, rewrite its 30-second part so it is true now, and update the commit in its path line. Then open the page in a browser and check that it renders and nothing is wider than the page before reporting.
 
@@ -78,7 +78,7 @@ Show what changed, before and after, in whatever form fits the change: a system,
 
 ## The changes
 
-Reviewers verify from the record rather than reading the diff, so the record accounts for every changed file. Write `.changes/<id>/chapters.json`: chapters by what the files do, not by folder, with tests in the chapter of the code they test. Each chapter's note says what it changes, with marks, and links to the check or decision that covers it. Show only the lines that decide the behaviour, at most three short excerpts. Open the chapters that touch trust boundaries, data or contracts. Then run `node <this skill's folder>/changes.mjs .changes/<id>.html`; it fails on a file in no chapter, so an unexplained file becomes a finding or a chapter, never a gap.
+Reviewers verify from the record rather than reading the diff, so the record accounts for every changed file. Write `.changes/<id>/chapters.json`, with `base` set to the branch the change will merge into, or the commit it started from when working on that branch directly: chapters by what the files do, not by folder, with tests in the chapter of the code they test. Each chapter's note says what it changes, with marks, and links to the check or decision that covers it. Show only the lines that decide the behaviour, at most three short excerpts. Open the chapters that touch trust boundaries, data or contracts. Then run `node <this skill's folder>/changes.mjs .changes/<id>.html`; it fails on a file in no chapter, so an unexplained file becomes a finding or a chapter, never a gap.
 
 ## Rules
 
@@ -90,6 +90,6 @@ Reviewers verify from the record rather than reading the diff, so the record acc
 - Decisions are trade-offs in what the change does or promises. How the record itself is kept is never a decision.
 - Delete any section, the figure included, that would have no items. Don't keep a log of work done: the commits and the evidence hold it.
 - Never upgrade a label. A claim stays a claim until a check runs or a person looks.
-- Don't weaken a check to make it pass. If a check was wrong, say so in the record and replace it. If only part of it can run, split it, so neither part claims more than ran.
+- Don't weaken a check to make it pass. If a check was wrong, say so in the record and replace it, with the person's say-so. If only part of it can run, split it, so neither part claims more than ran.
 - Put `Change: <id>` as a trailer on every commit that belongs to the change, so commits, records and anything else can link by the id.
 - Keep the record about this change. Lasting lessons belong in the repo's own docs.

@@ -1,10 +1,12 @@
 # engineering-software
 
-Building software with coding agents.
+Engineering software with increasingly autonomous coding agents.
+
+These practices evolve alongside what agents can reliably do. The first three skills help you adopt engineering standards, keep evidence for each change, and review it independently.
 
 > A handoff is complete when the next person can explain what changed, check the evidence and decide what to do next without reconstructing the conversation.
 
-Three skills that work as one loop:
+## How the skills work together
 
 | Skill | When | What it does |
 | --- | --- | --- |
