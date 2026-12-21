@@ -21,7 +21,7 @@ They share one record: `/adopt` writes its decisions there, and `/cold-review` w
 A skill is instructions your agent follows with your permissions, so read each `SKILL.md` first. Then install, pinning both the installer and the release (Node 22.20 or later):
 
 ```bash
-npx skills@1.11.0 add kernelsoe/engineering-software@v0.1.0
+npx skills@1.11.0 add kernelsoe/engineering-software@v0.2.0
 ```
 
 Add `--skill change` (or `adopt`, `cold-review`) to install one. Commit the `skills-lock.json` this writes. After a clone, `npx skills@1.11.0 install` restores exactly that commit, and `npx skills@1.11.0 check` exits non-zero in CI when the installed copy drifts.

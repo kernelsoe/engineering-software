@@ -1,20 +1,19 @@
 ---
 name: cold-review
 description: Loop a change against its contract with a cold reviewer until the findings are settled, before calling it ready or asking for human review. Use when a change is built and needs review ("/cold-review"), after pushing fixes from one, or to review someone else's pull request in a fresh session.
-disable-model-invocation: true
 ---
 
 # /cold-review
 
 A **cold** reviewer reads the change with none of your reasoning, and you loop the change toward its **contract** until every finding is settled. The reviewer learns the contract and the person's decisions only from the record, never from you, so what steers it is exactly what the human reviewer will read. A trade-off that lives only in this conversation reaches nobody.
 
-The record is the change's `/change` page, `.changes/<id>.html`. Without that skill, write the same parts to `.changes/<id>.md`.
+The record is the change's `/change` page, `.changes/<id>.html`. Without that skill, write the same parts to `.changes/<id>.md`, or to the pull request's description if the repo's guide keeps them there, and add `.changes/` to the repo's exclude file (`git rev-parse --git-path info/exclude`), not `.gitignore`, so the reports in it are never committed. Take the guide as it is at the base: a change can't widen its own authority. Writing to the pull request, its description or a comment, is outward-facing: show the person the text and wait for their yes, unless the guide makes it standing policy.
 
 Reviewing someone else's pull request? Skip to [Reviewer mode](#reviewer-mode).
 
 ## 1. Put the contract and the decisions in the record
 
-- **Contract:** what the change does, the checks that decide success, and the **bound**: what it doesn't promise, so the reviewer knows where good enough ends. A claim no code can fully keep (a guard over command text, a parser over open input) gets its bound here, or the review never converges.
+- **Contract:** what the change does, the checks that decide success, and the **bound**: what it doesn't promise, so the reviewer knows where good enough ends. A claim no code can fully keep (a guard over command text, a parser over open input) gets its bound here, or the review never converges. If an issue or ticket asked for the change, the contract covers all it asks, or a decision says what was dropped.
 - **Decisions:** every trade-off the person accepted, especially each concern you raised that they waved through, with their reason in their words and who decided. Ask for any reason you don't have; a decision is theirs to make and yours to record.
 - **The changes:** every changed file accounted for, so the reviewer sees all of them. With `/change`, built and passing `changes.mjs --check`. Without it, a list of every file in the diff, untracked ones included, each with a line on what it does.
 
@@ -30,7 +29,7 @@ It writes its report to `.changes/<id>/review-<n>.md`. Then run, cold and on the
 
 ## 3. Settle every finding
 
-Add each must-fix finding, from every pass, to the record as a finding. A pass with severities of its own maps onto ours: a finding that breaks a check, breaks a claim inside the bound or is a regression is must-fix. Give each exactly one outcome:
+Add each must-fix finding, from every pass, to the record as a finding. A pass with severities of its own maps onto ours: a finding that meets [`reviewer.md`](reviewer.md)'s definition of must-fix is must-fix. An unfixed security finding is the exception: the record names it in one line with no details, the details stay in the local reports in `.changes/<id>/`, and you tell the person directly. Its details go in nothing shared (the record, the pull request, comments, artifacts, the report step 5 publishes) until it is fixed, whatever the policy. Give each exactly one outcome:
 
 | Outcome | When | What you do |
 | --- | --- | --- |
@@ -55,7 +54,7 @@ Done when the contract's checks pass with evidence and no must-fix finding is un
 
 ## 5. Report
 
-Update the record: the rounds run, what the reviewer read in full and what it skimmed, each decision's verdict (holds, mismatch, challenged, needs owner), and what it could not check, as open items in the 30-second part. Then tell the person it is ready for their read; they decide whether it goes to human review.
+Update the record: the rounds run, what the reviewer read in full and what it skimmed, each decision's verdict (holds, mismatch, challenged, needs owner), and what it could not check, as open items in the 30-second part. If the repo's guide says where review reports go (a pull request comment, a folder its tools read), put the final report there too, in the form the guide gives and under the same rules for the pull request. Then tell the person it is ready for their read; they decide whether it goes to human review.
 
 ## Reviewer mode
 
